@@ -425,10 +425,14 @@ g[data-mml-node="mtable"] > g > svg{overflow:visible}
 <div class="tip" id="tip" role="tooltip" hidden></div>
 
 <!-- Built-in sample posts. Shown when this browser has no stored posts. -->
-<script type="application/json" id="sample-data">
-{
+<script type="application/json" id="sample-data">{
  "feed": "sample",
  "subjects": {
+  "fr": {
+   "label": "French",
+   "emoji": "🇫🇷",
+   "card": "linear-gradient(155deg,#0b1a4d 0%,#1d4ed8 58%,#3b82f6 100%)"
+  },
   "phys": {
    "label": "Physics",
    "emoji": "⚛️",
@@ -444,13 +448,91 @@ g[data-mml-node="mtable"] > g > svg{overflow:visible}
   "These are {{total}} sample posts. They show how the feed works.",
   "Tap Like or double tap a card to like a post. Tap Save to keep it. The heart and the bookmark at the top jump to your liked and saved posts. Tap a picture above to jump to the next post of that kind.",
   "A post counts as read after 10 seconds on the screen. The number on the pin is the highest post you read, and it never goes down. Tap the pin to go on where you stopped.",
-  "A word with a dotted line has a short explanation. Point at it on a computer, or tap it on a phone."
+  "A word with a dotted line has a short explanation. Point at it on a computer, or tap it on a phone. A French sentence has a speaker button: tap it and the browser reads the sentence aloud.",
+  "Open Settings, the gear button, to load your own posts."
  ],
  "figures": {
   "pendulum": "<svg class=\"art\" viewBox=\"0 0 420 200\" fill=\"none\"><g stroke=\"currentColor\" stroke-opacity=\".45\" stroke-width=\"1.5\"><line x1=\"154\" y1=\"22\" x2=\"162\" y2=\"12\"/><line x1=\"166\" y1=\"22\" x2=\"174\" y2=\"12\"/><line x1=\"178\" y1=\"22\" x2=\"186\" y2=\"12\"/><line x1=\"190\" y1=\"22\" x2=\"198\" y2=\"12\"/><line x1=\"202\" y1=\"22\" x2=\"210\" y2=\"12\"/><line x1=\"214\" y1=\"22\" x2=\"222\" y2=\"12\"/><line x1=\"226\" y1=\"22\" x2=\"234\" y2=\"12\"/><line x1=\"238\" y1=\"22\" x2=\"246\" y2=\"12\"/><line x1=\"250\" y1=\"22\" x2=\"258\" y2=\"12\"/></g><line x1=\"146\" y1=\"22\" x2=\"274\" y2=\"22\" stroke=\"currentColor\" stroke-opacity=\".8\" stroke-width=\"2.2\"/><line x1=\"210\" y1=\"22\" x2=\"210\" y2=\"176\" stroke=\"currentColor\" stroke-opacity=\".45\" stroke-dasharray=\"5 5\"/><path d=\"M150.83 148.88 A140 140 0 0 0 269.17 148.88\" stroke=\"currentColor\" stroke-opacity=\".35\" stroke-dasharray=\"4 5\"/><path d=\"M210 68 A46 46 0 0 0 229.44 63.69\" stroke=\"currentColor\" stroke-opacity=\".85\" stroke-width=\"1.6\"/><line x1=\"210\" y1=\"22\" x2=\"269.17\" y2=\"148.88\" stroke=\"#ffffff\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><circle cx=\"269.17\" cy=\"148.88\" r=\"13\" fill=\"#fde68a\"/><line x1=\"269.17\" y1=\"165.88\" x2=\"269.17\" y2=\"188.88\" stroke=\"#7dd3fc\" stroke-width=\"2.2\"/><polygon points=\"264.17,186.88 274.17,186.88 269.17,196.88\" fill=\"#7dd3fc\"/></svg>",
   "odd-squares": "<svg class=\"art\" viewBox=\"0 0 420 180\" fill=\"none\"><rect x=\"134.5\" y=\"14\" width=\"34\" height=\"34\" rx=\"5\" fill=\"#a7f3d0\" fill-opacity=\".92\"/><rect x=\"173.5\" y=\"14\" width=\"34\" height=\"34\" rx=\"5\" fill=\"#a7f3d0\" fill-opacity=\".92\"/><rect x=\"212.5\" y=\"14\" width=\"34\" height=\"34\" rx=\"5\" fill=\"#a7f3d0\" fill-opacity=\".92\"/><rect x=\"251.5\" y=\"14\" width=\"34\" height=\"34\" rx=\"5\" fill=\"#a7f3d0\" fill-opacity=\".92\"/><rect x=\"134.5\" y=\"53\" width=\"34\" height=\"34\" rx=\"5\" fill=\"#f9a8d4\" fill-opacity=\".92\"/><rect x=\"173.5\" y=\"53\" width=\"34\" height=\"34\" rx=\"5\" fill=\"#f9a8d4\" fill-opacity=\".92\"/><rect x=\"212.5\" y=\"53\" width=\"34\" height=\"34\" rx=\"5\" fill=\"#f9a8d4\" fill-opacity=\".92\"/><rect x=\"251.5\" y=\"53\" width=\"34\" height=\"34\" rx=\"5\" fill=\"#a7f3d0\" fill-opacity=\".92\"/><rect x=\"134.5\" y=\"92\" width=\"34\" height=\"34\" rx=\"5\" fill=\"#7dd3fc\" fill-opacity=\".92\"/><rect x=\"173.5\" y=\"92\" width=\"34\" height=\"34\" rx=\"5\" fill=\"#7dd3fc\" fill-opacity=\".92\"/><rect x=\"212.5\" y=\"92\" width=\"34\" height=\"34\" rx=\"5\" fill=\"#f9a8d4\" fill-opacity=\".92\"/><rect x=\"251.5\" y=\"92\" width=\"34\" height=\"34\" rx=\"5\" fill=\"#a7f3d0\" fill-opacity=\".92\"/><rect x=\"134.5\" y=\"131\" width=\"34\" height=\"34\" rx=\"5\" fill=\"#fde68a\" fill-opacity=\".92\"/><rect x=\"173.5\" y=\"131\" width=\"34\" height=\"34\" rx=\"5\" fill=\"#7dd3fc\" fill-opacity=\".92\"/><rect x=\"212.5\" y=\"131\" width=\"34\" height=\"34\" rx=\"5\" fill=\"#f9a8d4\" fill-opacity=\".92\"/><rect x=\"251.5\" y=\"131\" width=\"34\" height=\"34\" rx=\"5\" fill=\"#a7f3d0\" fill-opacity=\".92\"/></svg>"
  },
  "posts": [
+  {
+   "id": "sample-fr-hello",
+   "s": "fr",
+   "block": "First sentences",
+   "tags": "#French #sample",
+   "card": [
+    {
+     "t": "title",
+     "v": "Three sentences to start"
+    },
+    {
+     "t": "list",
+     "items": [
+      "<fr say>Bonjour, je m'appelle Marie.</fr><i>Hello, my name is Marie.</i>",
+      "<fr say>J'habite à Paris.</fr><i>I live in Paris.</i>",
+      "<fr say>Où est la gare, s'il vous plaît ?</fr><i>Where is the station, please?</i>"
+     ]
+    },
+    {
+     "t": "note",
+     "v": "Tap the speaker to hear the sentence."
+    }
+   ],
+   "cap": [
+    "Every French sentence has its English translation under it.",
+    "Tap the speaker button to hear the sentence. The browser reads it with its own French voice. Nothing is sent to a server, so it also works without the internet.",
+    "Every French word has a dotted line. Tap a word, or point at it on a computer, to see what it means. A fixed group of words, for example <fr>s'il vous plaît</fr>, is shown as one."
+   ]
+  },
+  {
+   "id": "sample-fr-past",
+   "s": "fr",
+   "block": "Passé composé",
+   "tags": "#French #grammar #sample",
+   "card": [
+    {
+     "t": "title",
+     "v": "<fr>Passé composé</fr> with <fr>avoir</fr>"
+    },
+    {
+     "t": "rule",
+     "v": "<fr>avoir</fr> (present) + past participle"
+    },
+    {
+     "t": "list",
+     "items": [
+      "<fr say>J'ai mangé une pomme.</fr><i>I ate an apple.</i>",
+      "<fr say>Nous avons fini le travail.</fr><i>We finished the work.</i>"
+     ]
+    },
+    {
+     "t": "table",
+     "head": [
+      "Verb",
+      "Past participle"
+     ],
+     "rows": [
+      [
+       "<fr>parler</fr> (<fr>-er</fr>)",
+       "<fr>parlé</fr>"
+      ],
+      [
+       "<fr>finir</fr> (<fr>-ir</fr>)",
+       "<fr>fini</fr>"
+      ],
+      [
+       "<fr>vendre</fr> (<fr>-re</fr>)",
+       "<fr>vendu</fr>"
+      ]
+     ]
+    }
+   ],
+   "cap": [
+    "This is how a grammar post looks. The card holds the rule and two examples, and the caption explains them.",
+    "The <fr>passé composé</fr> is the past tense of spoken French. It tells what happened and is over. It has two parts: the present of <fr>avoir</fr>, then the past participle of the verb."
+   ]
+  },
   {
    "id": "sample-pendulum",
    "s": "phys",
@@ -574,10 +656,57 @@ g[data-mml-node="mtable"] > g > svg{overflow:visible}
   },
   "math": {
    "proof by induction": "A proof in two steps. First show that the rule is true for the first number. Then show that if it is true for one number, it is also true for the next number."
+  },
+  "fr": {
+   "past participle": "The form of the verb that comes after have in English: eaten, finished, taken.",
+   "caption": "The text under the card. It explains the card in a few sentences."
+  }
+ },
+ "words": {
+  "fr": {
+   "bonjour": "hello, good morning",
+   "je": "I",
+   "je m'appelle": "my name is (word by word: I call myself)",
+   "m'": "me, myself (me before a vowel)",
+   "appelle": "call, calls (appeler)",
+   "marie": "Marie, a woman's name (Mary)",
+   "j'": "I (je before a vowel)",
+   "habite": "live, lives (habiter)",
+   "à": "to, at, in",
+   "paris": "Paris",
+   "où": "where",
+   "est": "is (être)",
+   "la": "the (feminine); her, it",
+   "gare": "railway station (feminine)",
+   "s'il vous plaît": "please (polite form)",
+   "s'": "if (si before il); also: himself, herself",
+   "il": "he, it",
+   "vous": "you (polite, or more than one person)",
+   "plaît": "pleases (plaire)",
+   "ai": "have (avoir: j'ai)",
+   "mangé": "eaten (manger, past participle)",
+   "une": "a, an (feminine); one",
+   "pomme": "apple (feminine)",
+   "nous": "we; us",
+   "avons": "have (avoir: nous avons)",
+   "fini": "finished (finir, past participle)",
+   "le": "the (masculine); him, it",
+   "travail": "work, job (masculine)",
+   "avoir": "to have",
+   "passé composé": "the main past tense for finished actions: avoir or être + past participle",
+   "passé": "past; spent (passer, past participle)",
+   "composé": "compound, made of parts (composer, past participle)",
+   "parler": "to speak, to talk",
+   "parlé": "spoken (parler, past participle)",
+   "finir": "to finish",
+   "vendre": "to sell",
+   "vendu": "sold (vendre, past participle)",
+   "-er": "ending of the infinitive of most verbs (parler)",
+   "-ir": "ending of the infinitive of verbs like finir",
+   "-re": "ending of the infinitive of verbs like vendre"
   }
  }
-}
-</script>
+}</script>
 
 <!-- Formula renderer (MathJax 3.2.2, full TeX input, SVG output). It runs only when a
      formula is not yet in browser storage. Do not edit. -->
