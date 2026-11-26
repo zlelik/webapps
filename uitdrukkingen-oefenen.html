@@ -1,0 +1,1420 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Moeilijke uitdrukkingen – oefenen voor de toets</title>
+<style>
+:root{
+  --bg:#f4f1ea; --card:#ffffff; --text:#1f2430; --muted:#6b7280; --line:#e3ddd1;
+  --accent:#2f5fd0; --accent-2:#e4ecfd; --on-accent:#ffffff;
+  --ok:#1b8f4c; --ok-bg:#e2f5e9; --bad:#cf3b3b; --bad-bg:#fde6e6; --mid:#b7791f; --mid-bg:#fdf1dc;
+  --ink:#1d3f91; --paper:#fffef7; --rule:#d3e3f6; --margin:#f0b0b0;
+  --ex-bg:#fff3d6; --ex-border:#df9b2f; --ex-text:#5a3a06;
+  --hand:"Segoe Print","Bradley Hand","Chalkboard SE","Comic Sans MS","Comic Neue",system-ui,sans-serif;
+  --radius:16px; --shadow:0 2px 12px rgba(40,30,10,.07);
+  --b0:#c9c4b8; --b1:#e05252; --b2:#ef8f3a; --b3:#e8c23a; --b4:#8cc63f; --b5:#2e9e5b;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#13161c; --card:#1c212a; --text:#e8ebf0; --muted:#9aa3b2; --line:#2d3440;
+    --accent:#7ea2ff; --accent-2:#26314b; --on-accent:#0d1220;
+    --ok:#52cf88; --ok-bg:#16301f; --bad:#ff7d7d; --bad-bg:#3a1c1e; --mid:#f0b45a; --mid-bg:#3a2c12;
+    --ink:#a9c6ff; --paper:#19202d; --rule:#2a3750; --margin:#6e3c3c;
+    --ex-bg:#332810; --ex-border:#d4962c; --ex-text:#f3deb0; --shadow:none;
+    --b0:#4a505c;
+  }
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+button{font:inherit;color:inherit}
+.wrap{max-width:920px;margin:0 auto}
+[hidden]{display:none!important}
+
+/* ---------- kop ---------- */
+header.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 14px 4px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.logo{font-size:26px}
+.h1{font-weight:800;font-size:17px;line-height:1.2}
+.sub{font-size:12.5px;color:var(--muted)}
+.iconbtn{border:1px solid var(--line);background:var(--card);border-radius:12px;min-width:46px;height:44px;font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;padding:0 10px}
+.iconbtn .t{font-size:13px;font-weight:700}
+.iconbtn[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:6px 14px 8px;scrollbar-width:none}
+.tabs::-webkit-scrollbar,.filters::-webkit-scrollbar{display:none}
+.tabs button{flex:0 0 auto;white-space:nowrap;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:8px 13px;font-size:15px;cursor:pointer;min-height:40px}
+.tabs button.on{background:var(--accent);color:var(--on-accent);border-color:var(--accent);font-weight:700}
+.filters{display:flex;gap:6px;overflow-x:auto;align-items:center;padding:0 14px 9px;scrollbar-width:none}
+@media (min-width:700px){.filters{flex-wrap:wrap;overflow:visible}}
+.flabel{font-size:13px;color:var(--muted);white-space:nowrap}
+.fchip{flex:0 0 auto;white-space:nowrap;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 11px;font-size:13.5px;cursor:pointer;min-height:34px}
+.fchip.on{background:var(--accent-2);border-color:var(--accent);color:var(--text);font-weight:700}
+.fchip.hard.on{background:var(--bad-bg);border-color:var(--bad)}
+.fchip.tf{background:var(--ex-bg);border:1.5px dashed var(--ex-border);color:var(--ex-text)}
+.fcount{font-size:13px;color:var(--muted);white-space:nowrap;padding-left:4px}
+
+main{padding:14px 14px 90px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px;margin-bottom:14px}
+h2{font-size:21px;margin:0 0 8px}
+h3{font-size:17px;margin:16px 0 8px}
+p{margin:6px 0 10px}
+.muted{color:var(--muted)}
+.center{text-align:center}
+.small{font-size:14px}
+
+/* ---------- knoppen ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:10px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:650;cursor:pointer;text-align:center}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.btn.ghost{background:transparent}
+.btn.sm{min-height:38px;padding:6px 12px;font-size:14px}
+.btn.wide{width:100%}
+.btn:focus-visible,.opt:focus-visible,.tile:focus-visible,.fc:focus-visible,.tabs button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row > .btn{flex:1 1 auto}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--card);flex-wrap:wrap}
+.seg button{border:0;background:transparent;padding:8px 12px;min-height:40px;cursor:pointer;font-size:14.5px}
+.seg button + button{border-left:1px solid var(--line)}
+.seg button.on{background:var(--accent);color:var(--on-accent);font-weight:700}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-bottom:12px}
+.tlabel{font-size:13.5px;color:var(--muted);margin-right:4px}
+.speak{border:1px solid var(--line);background:var(--card);border-radius:10px;cursor:pointer;min-width:40px;min-height:36px;font-size:17px;padding:0 8px}
+.speak.sm{min-width:34px;min-height:32px;font-size:15px}
+
+/* ---------- papier (origineel) en extra (toegevoegd) ---------- */
+.paper{background-color:var(--paper);background-image:repeating-linear-gradient(to bottom,transparent 0,transparent calc(1.65em - 1px),var(--rule) calc(1.65em - 1px),var(--rule) 1.65em);line-height:1.65em;border-left:4px solid var(--margin);padding:.1em .8em .15em;color:var(--ink);font-family:var(--hand);border-radius:6px;overflow-wrap:anywhere}
+.ink{color:var(--ink);font-family:var(--hand)}
+.plabel{font-size:12.5px;font-weight:700;color:var(--muted);margin:12px 0 3px;letter-spacing:.01em}
+.big{font-size:clamp(1.22rem,4.5vw,1.6rem)}
+.extra{background:var(--ex-bg);border:1.6px dashed var(--ex-border);color:var(--ex-text);border-radius:12px;padding:10px 12px;margin-top:12px;font-size:15.5px}
+.xhead{font-weight:800;font-size:13px;margin-bottom:6px}
+.xrow{margin:7px 0}
+.xrow .lbl{display:block;font-weight:700;font-size:12.5px;opacity:.9}
+.chip-fix{display:inline-block;background:var(--ex-bg);border:1.6px dashed var(--ex-border);color:var(--ex-text);border-radius:10px;padding:3px 9px;font-size:14px;margin-top:6px}
+.fixline{margin:4px 0}
+.legend{display:grid;gap:10px;grid-template-columns:1fr}
+@media (min-width:640px){.legend{grid-template-columns:1fr 1fr}}
+
+/* ---------- voortgang ---------- */
+.pbar{display:flex;height:16px;border-radius:8px;overflow:hidden;background:var(--b0);margin:8px 0}
+.pbar span{display:block;height:100%}
+.b0{background:var(--b0)}.b1{background:var(--b1)}.b2{background:var(--b2)}.b3{background:var(--b3)}.b4{background:var(--b4)}.b5{background:var(--b5)}
+.pleg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13.5px}
+.pleg i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.dots{display:inline-flex;gap:3px;vertical-align:middle}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--line);display:inline-block}
+.dots i.f.b1{background:var(--b1)}.dots i.f.b2{background:var(--b2)}.dots i.f.b3{background:var(--b3)}.dots i.f.b4{background:var(--b4)}.dots i.f.b5{background:var(--b5)}
+
+/* ---------- start ---------- */
+.tech{display:grid;gap:10px}
+.techitem{border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--bg)}
+.techitem b{font-size:16px}
+.techitem .row{margin-top:8px}
+.switch{display:flex;gap:10px;align-items:flex-start;padding:8px 0;cursor:pointer}
+.switch input{width:22px;height:22px;flex:0 0 auto;margin-top:1px;accent-color:var(--accent)}
+ol.plan{padding-left:22px;margin:6px 0}
+ol.plan li{margin:4px 0}
+
+/* ---------- kaarten ---------- */
+.fcwrap{max-width:640px;margin:0 auto}
+.fc{cursor:pointer;min-height:290px;display:flex;flex-direction:column;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.fc.back{cursor:default;user-select:text;-webkit-user-select:text}
+.flipin{animation:flipin .33s ease}
+@keyframes flipin{from{transform:perspective(900px) rotateY(80deg);opacity:.2}to{transform:perspective(900px) rotateY(0);opacity:1}}
+.meta{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);margin-bottom:6px}
+.tag{border:1px solid var(--line);border-radius:999px;padding:2px 9px}
+.emoji{font-size:52px;text-align:center;line-height:1.2;margin:6px 0 10px}
+.emoji.sm{font-size:38px;margin:2px 0 8px}
+.tapnote{margin-top:auto;padding-top:14px;text-align:center;font-size:13.5px;color:var(--muted)}
+.q-ask{font-weight:700;margin:12px 0 6px}
+.fcctrl{margin-top:12px;display:grid;gap:10px}
+.grade{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.grade .btn{padding:10px 6px;font-size:15px}
+.g0{background:var(--bad-bg)!important;border-color:var(--bad)!important}
+.g1{background:var(--mid-bg)!important;border-color:var(--mid)!important}
+.g2{background:var(--ok-bg)!important;border-color:var(--ok)!important}
+.boxline{font-size:13px;color:var(--muted);text-align:center;margin-top:12px}
+.kbd{font-size:12.5px;color:var(--muted);text-align:center;margin-top:6px}
+@media (hover:none){.kbd{display:none}}
+
+/* ---------- quiz ---------- */
+.qhead{display:flex;justify-content:space-between;font-size:14px;color:var(--muted);margin-bottom:6px}
+.progress{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin-bottom:12px}
+.progress span{display:block;height:100%;background:var(--accent)}
+.opts{display:grid;gap:9px;margin-top:12px}
+.opt{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;padding:11px 13px;border:2px solid var(--line);border-radius:12px;background:var(--paper);cursor:pointer;min-height:48px}
+.opt .num{flex:0 0 auto;font:700 12.5px system-ui,sans-serif;border:1px solid var(--line);border-radius:7px;padding:1px 7px;margin-top:3px;color:var(--muted);background:var(--card)}
+.opt .otext{color:var(--ink);font-family:var(--hand);font-size:1.03rem}
+.opt.ok{border-color:var(--ok);background:var(--ok-bg)}
+.opt.bad{border-color:var(--bad);background:var(--bad-bg)}
+.opt.dim{opacity:.55}
+.opt[disabled]{cursor:default}
+.fb{font-weight:800;font-size:17px;margin:14px 0 4px}
+.fb.good{color:var(--ok)}
+.fb.badfb{color:var(--bad)}
+.bigscore{font-size:46px;font-weight:800}
+.wlist{text-align:left;margin:8px 0}
+.wlist .wi{padding:8px 0;border-bottom:1px solid var(--line)}
+
+/* ---------- aanvullen ---------- */
+.blank{display:inline-block;min-width:4.5em;border-bottom:3px solid var(--accent);margin:0 .15em;line-height:1.1}
+.filled{display:inline-block;padding:0 .25em;border-radius:6px;font-weight:700}
+.filled.ok{background:var(--ok-bg);color:var(--ok)}
+.filled.bad{background:var(--bad-bg);color:var(--bad)}
+.wopts{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}
+.wopts .opt{justify-content:center;text-align:center}
+.typein{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.typein input{flex:1 1 200px;min-height:48px;font-size:18px;padding:8px 12px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--text)}
+.typein input:focus{outline:none;border-color:var(--accent)}
+
+/* ---------- koppelen ---------- */
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:600px){.mgrid{grid-template-columns:1fr;gap:6px}}
+.mcolh{font-size:13px;font-weight:700;color:var(--muted);margin:4px 0 6px}
+.tile{display:block;width:100%;text-align:left;padding:10px 12px;margin-bottom:8px;border:2px solid var(--line);border-radius:12px;background:var(--paper);color:var(--ink);font-family:var(--hand);cursor:pointer;min-height:48px;font-size:1rem}
+.tile.sel{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-2)}
+.tile.done{border-color:var(--ok);background:var(--ok-bg);opacity:.6;cursor:default}
+.tile.shake{border-color:var(--bad);background:var(--bad-bg);animation:shake .4s}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+
+/* ---------- groepen ---------- */
+.ggrid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}
+.gcard{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.gcard summary{list-style:none;cursor:pointer;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.gcard summary::-webkit-details-marker{display:none}
+.gname{background:var(--ex-bg);border:1.6px dashed var(--ex-border);color:var(--ex-text);border-radius:10px;padding:3px 9px;font-weight:700}
+.gcount{font-size:13px;color:var(--muted);white-space:nowrap}
+.gbody{padding:0 14px 14px}
+.gitem{padding:8px 0;border-top:1px solid var(--line)}
+.gitem .gp{display:flex;justify-content:space-between;gap:8px;align-items:center}
+.gitem .ge{font-size:14.5px;margin-top:3px}
+
+/* ---------- lijst ---------- */
+.search{width:100%;min-height:46px;font-size:16px;padding:8px 12px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--text)}
+.search:focus{outline:none;border-color:var(--accent)}
+.bhead{font-size:16px;margin:22px 0 4px;padding-bottom:4px;border-bottom:2px solid var(--line)}
+.bhead span{color:var(--muted);font-weight:500}
+.li{padding:12px 0;border-bottom:1px solid var(--line)}
+.litop{display:flex;align-items:center;gap:8px}
+.litop .em{font-size:22px;flex:0 0 auto}
+.litop .lp{flex:1 1 auto;font-size:1.08rem;font-weight:600}
+.li .lm{margin-top:6px}
+.covered{filter:blur(6px);cursor:pointer}
+.lx summary{cursor:pointer;font-size:14px;color:var(--ex-text);font-weight:700;margin-top:6px;display:inline-block;background:var(--ex-bg);border:1.6px dashed var(--ex-border);border-radius:10px;padding:2px 10px}
+
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(30px);background:#222a;backdrop-filter:blur(4px);background:rgba(25,28,35,.92);color:#fff;padding:10px 16px;border-radius:12px;font-size:14.5px;opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="bar wrap">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">📚</span>
+      <div>
+        <div class="h1">Moeilijke uitdrukkingen</div>
+        <div class="sub" id="subline">Oefenen voor de toets</div>
+      </div>
+    </div>
+    <button id="ttsBtn" class="iconbtn" type="button" aria-pressed="true" title="Automatisch voorlezen aan of uit"><span class="i">🔊</span><span class="t">Aan</span></button>
+  </div>
+  <nav class="tabs wrap" id="tabs" role="tablist" aria-label="Onderdelen">
+    <button type="button" role="tab" data-tab="start">🏠 Start</button>
+    <button type="button" role="tab" data-tab="cards">🃏 Kaarten</button>
+    <button type="button" role="tab" data-tab="quiz">🎯 Quiz</button>
+    <button type="button" role="tab" data-tab="cloze">✍️ Aanvullen</button>
+    <button type="button" role="tab" data-tab="match">🔗 Koppelen</button>
+    <button type="button" role="tab" data-tab="groups">🧩 Groepen</button>
+    <button type="button" role="tab" data-tab="list">📋 Lijst</button>
+  </nav>
+  <div class="filters wrap" id="filters"></div>
+</header>
+
+<main class="wrap" id="main">
+  <section id="v-start" class="view"></section>
+  <section id="v-cards" class="view" hidden></section>
+  <section id="v-quiz" class="view" hidden></section>
+  <section id="v-cloze" class="view" hidden></section>
+  <section id="v-match" class="view" hidden></section>
+  <section id="v-groups" class="view" hidden></section>
+  <section id="v-list" class="view" hidden></section>
+</main>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+'use strict';
+/* =====================================================================
+   GEGEVENS
+   p = uitdrukking zoals op het papier, e = uitleg zoals op het papier
+   Toegevoegd: c = juiste schrijfwijze, em = plaatje, k = woord voor 'Aanvullen',
+   v = overdreven beeld, o = herkomst, t = ezelsbruggetje, n = let op, s = spelling in uitleg
+   ===================================================================== */
+const RAW=[
+/* ---- Pagina's 1 en 2 ---- */
+{p:"Aan Bacchus offeren",e:"veel alcohol drinken",em:"🍷🍇",k:"Bacchus",
+ v:"Stel je voor: je giet emmers wijn over een reusachtig beeld van een dikke god met druiven in zijn haar – en daarna drink je zelf de rest op.",
+ o:"Bacchus is de Romeinse god van de wijn. Offeren = iets aan een god geven."},
+{p:"Aan de kaak stellen",e:"Iets openlijk bekritiseren (zeggen dat iets niet goed is)",em:"📢😳",k:"kaak",
+ v:"Iemand staat vastgebonden aan een paal op het marktplein. Het hele dorp wijst naar hem en roept: 'Kijk wat hij fout heeft gedaan!'",
+ o:"De kaak was vroeger een schandpaal. Wie iets fout had gedaan, werd daar voor iedereen te kijk gezet."},
+{p:"Aan de leiband lopen",e:"doen wat iemand zegt",em:"🦮",k:"leiband",
+ v:"Een volwassen man loopt aan een hondenriem achter zijn baas aan en doet braaf alles wat die zegt.",
+ o:"Een leiband was een band waarmee je een klein kind vasthield als het leerde lopen."},
+{p:"Alle registers opentrekken",e:"Alles op alles zetten (je best doen)",em:"🎹🔊",k:"registers",
+ v:"Een organist trekt alle knoppen van het kerkorgel tegelijk open. Het orgel brult zo hard dat de ramen trillen.",
+ o:"Registers zijn de knoppen van een orgel. Met alle registers open klinkt het orgel zo hard en zo vol mogelijk."},
+{p:"Als een kwartje gevallen is",e:"Iets eindelijk begrijpen.",em:"💡🎰",k:"kwartje",
+ v:"In je hoofd zit een automaat. Pas als er een muntje in valt – klik! – gaat er een groot lampje aan.",
+ o:"Een kwartje was een oude Nederlandse munt van 25 cent. Een automaat doet pas iets als de munt naar beneden valt.",
+ n:"Meestal zeg je: 'Het kwartje is gevallen.'"},
+{p:"Bakzeil halen",e:"Toegeven dat je ongelijk hebt",em:"⛵↩️",k:"Bakzeil",
+ v:"Een trots zeilschip vaart met volle vaart vooruit, maar moet dan toch zijn zeilen omdraaien en stoppen: 'Oké… ik had het mis.'",
+ o:"Uit de scheepvaart: met bakzeil zet je de zeilen zo dat de wind van voren komt. Het schip stopt of vaart achteruit."},
+{p:"Ben ik mijn broeders hoeder?",e:"Waarom zou ik voor iemand anders zorgen? (je bent niet verantwoordelijk voor iemand anders)",em:"🤷",k:"hoeder",
+ v:"Een herder met een grote staf haalt zijn schouders op: 'Mijn broer kwijt? Ik pas op schapen, niet op hem!'",
+ o:"Uit de Bijbel: Kaïn zegt dit tegen God, als God vraagt waar zijn broer Abel is. Een hoeder is iemand die op iets of iemand past."},
+{p:"Bij iemand in het krijt staan",e:"Iemand iets schuldig zijn.",em:"🧾✍️",k:"krijt",
+ v:"Op een gigantisch bord in het café staat jouw naam in krijt, met eronder: '1000 glazen limonade – nog niet betaald!'",
+ o:"Vroeger schreef de cafébaas met krijt op een bord wie hem nog geld moest geven."},
+{p:"Blazoen oppoetsen",e:"Je naam / reputatie verbeteren.",em:"🛡️✨",k:"Blazoen",
+ v:"Een ridder poetst zijn modderige schild zo hard dat het straalt als de zon. Iedereen denkt weer: wat een goede ridder!",
+ o:"Een blazoen is een familiewapen op een schild. Het stond voor de naam en de eer van de familie."},
+{p:"Boontje komt om zijn loontje",e:"Daar zijn gevolgen voor slechte acties",em:"🌱⚖️",k:"loontje",
+ v:"Een klein boontje pest iedereen. Dan valt er een reuzenboon boven op zijn kop. Boontje krijgt zijn 'loontje'!",
+ t:"Boontje rijmt op loontje. Je 'loon' is hier wat je verdient voor slecht gedrag: je straf."},
+{p:"Bot vangen",e:"Niets krijgen",em:"🎣🦴",k:"Bot",
+ v:"Je vist de hele dag met een enorme hengel en haalt alleen één klein, kaal botje boven. Verder niets.",
+ t:"Vaak gebruikt als: je gaat bij iemand langs, maar er is niemand thuis."},
+{p:"Boter bij de vis",e:"Meteen betalen",em:"🐟🧈💶",k:"vis",
+ v:"De visboer houdt de vis stevig vast en geeft hem pas los als jij meteen je geld op de toonbank legt.",
+ t:"Denk: de vis en het geld gaan tegelijk over de toonbank."},
+{p:"Boter op je hoofd hebben",e:"Schuldig zijn",em:"🧈☀️",k:"Boter",
+ v:"Je staat in de felle zon met een dikke klont boter op je hoofd. Hij smelt en druipt over je gezicht: iedereen ziet dat jíj het was.",
+ o:"Er is een oud spreekwoord: 'Wie boter op zijn hoofd heeft, moet niet in de zon gaan lopen.'",
+ n:"Vaak bedoeld: je verwijt een ander iets wat je zelf ook doet."},
+{p:"Botje bij botje leggen",e:"Alles eerlijk uitpraten.",em:"💰🤝",k:"botje",
+ v:"Vijf vrienden leggen allemaal een muntje op tafel. Samen hebben ze precies genoeg voor één gigantische pizza.",
+ o:"Een botje was in de middeleeuwen een zilveren munt. Iedereen legde zijn muntjes bij elkaar.",
+ n:"In woordenboeken betekent dit: iedereen draagt een beetje (geld) bij, zodat er samen genoeg is. Vergelijk dit met je lesstof."},
+{p:"Boven je theewater zijn",e:"dronken zijn.",em:"☕🥴",k:"theewater",
+ v:"Iemand zweeft wiebelend boven een reusachtige theepot, zingt veel te hard en valt bijna om."},
+{p:"Brave Hendrik",e:"Iemand die altijd braaf / gehoorzaam is.",em:"😇📚",k:"Hendrik",
+ v:"Hendrik zit met gekamde haren op de eerste rij, steekt elke minuut zijn vinger op en vraagt: 'Juf, mag ik het bord schoonmaken?'",
+ o:"De brave Hendrik is een overdreven braaf jongetje uit een heel oud Nederlands kinderboek."},
+{p:"Buiten westen raken",e:"bewusteloos.",em:"😵🧭",k:"westen",
+ v:"Een schip drijft zo ver naar het westen dat het van de kaart af vaart. De kapitein ligt bewusteloos op het dek.",
+ o:"Uit de zeevaart: een schip dat 'buiten westen' was, was naar het westen uit de koers geraakt. De bemanning wist niet meer waar ze was."},
+{p:"Chef Lege Dozen",e:"je hebt een onzin baan",em:"📦👔",k:"Dozen",
+ v:"Een man met een stropdas en een groot bordje 'CHEF' telt de hele dag trots een stapel lege dozen."},
+{p:"Daar is geen kruid tegen gewassen",e:"daar is geen oplossing voor",em:"🌿🚫",k:"kruid",
+ v:"Een heks zoekt in haar hele tuin naar een kruidje dat helpt – maar er groeit niets.",
+ o:"Een kruid is een plant die je vroeger als medicijn gebruikte. 'Gewassen' betekent hier: gegroeid (zoals in 'volwassen')."},
+{p:"Daar is schraalhans keukenmeester",e:"Weinig eten of geld",em:"🍽️🥄",k:"schraalhans",
+ v:"In de keuken staat een broodmagere kok, Hans, met een leeg pannetje. Hij geeft iedereen één erwt.",
+ o:"Schraal betekent mager, karig. Schraalhans is een verzonnen magere kok."},
+{p:"Daar zal geen haan naar kraaien",e:"Niemand let erop",em:"🐓🤫",k:"haan",
+ v:"Je doet iets geks midden op de boerderij, maar zelfs de haan – die normaal om álles kraait – houdt zijn snavel dicht."},
+{p:"Dat gat van een leien Dakje",c:"Dat gaat van een leien dakje",e:"Dat gaat heel makkelijk",em:"🏠💨",k:"leien",
+ v:"Een bal rolt over een superglad dak van leisteen en glijdt zonder te stoppen naar beneden. Zó makkelijk!",
+ o:"Leien betekent: van leisteen. Een dak van leisteen is heel glad: alles glijdt er makkelijk af."},
+{p:"Dat is een Dubbeltje op z'n Kant",e:"Het kan op alle kanten gaan",em:"🎲❓",k:"Dubbeltje",
+ v:"Een muntje tolt over de tafel en blijft op zijn smalle rand staan. Valt hij naar links of naar rechts? Niemand weet het!",
+ o:"Een dubbeltje was een oude Nederlandse munt van 10 cent."},
+/* ---- Pagina's 3 en 4 ---- */
+{p:"Dat is een mijl op zeven",e:"onnodige afstand",em:"🗺️🔄",k:"mijl",
+ v:"Je wilt naar de bakker om de hoek, maar je loopt eerst zeven keer om de hele stad heen.",
+ t:"Een mijl is een lange afstand. Het gaat dus om een (veel te lange) omweg."},
+{p:"Dat kan niet door de beugel",e:"onacceptable",em:"⭕🚫",k:"beugel",
+ v:"Een veel te dikke bal probeert door een smalle ijzeren ring te rollen en blijft muurvast steken. Afgekeurd!",
+ o:"Bij het oude spel 'beugelen' moest een bal door een ijzeren ring (de beugel). Lukte dat niet, dan telde het niet.",
+ s:"onacceptabel"},
+{p:"Dat klopt als een bus",e:"Dat is helemaal juist",em:"🥫✅",k:"bus",
+ v:"Je drukt het deksel op een blikken bus: klik! Het past perfect, geen millimeter te veel of te weinig.",
+ o:"Een bus is hier een blikken doos met een deksel dat precies past."},
+{p:"Dat komt voor de bakker",e:"Het komt goed.",em:"🥖👍",k:"bakker",
+ v:"Een vrolijke bakker fietst elke ochtend precies op tijd langs met vers brood. Alles komt in orde."},
+{p:"Dat legt hem geen weideren",c:"Dat legt hem geen windeieren",e:"Dat levert veel voordeel op",em:"🥚💰",k:"windeieren",
+ v:"Een kip legt geen lege, slappe eieren, maar gouden eieren – de ene na de andere. Wat een winst!",
+ o:"Een windei is een ei zonder harde schaal: het is niets waard. Géén windeieren = wél iets waard."},
+{p:"Dat is het hele eireneten",c:"Dat is het hele eieren eten",e:"Dat is simpel (iets is eenvoudig)",em:"🥚🍴",k:"eieren",
+ v:"Een reus eet in één hap een hele doos eieren op en zegt: 'Was dat alles? Simpel!'"},
+{p:"Dat zet geen zoden aan de dijk",e:"Dat helpt bijna niet.",em:"🌱🌊",k:"zoden",
+ v:"Het water stroomt over de dijk en jij legt er één piepklein plukje gras op. Dat helpt natuurlijk niets.",
+ o:"Zoden zijn stukken grond met gras. Je legt ze op een dijk om hem sterk te maken, maar een paar zoden helpen weinig."},
+{p:"De bakens verzetten",e:"Een andere oplossing kiezen",em:"🚩➡️",k:"bakens",
+ v:"Op zee sleep je alle grote boeien en vlaggen naar een andere plek. Alle schepen varen nu een nieuwe route.",
+ o:"Bakens zijn tekens op het water of op het land (bijvoorbeeld boeien) die schepen de weg wijzen."},
+{p:"De beer is los",e:"Er is choas",em:"🐻💥",k:"beer",
+ v:"Een enorme bruine beer breekt uit zijn kooi en rent door de supermarkt. Iedereen gilt en alles valt om.",
+ s:"chaos"},
+{p:"De benjamin zijn",e:"De jongste van een groep zijn",em:"👶",k:"benjamin",
+ v:"Een gezin met elf reuzen, en helemaal onderaan staat één piepklein kindje: Benjamin.",
+ o:"Uit de Bijbel: Benjamin was de jongste zoon van Jakob."},
+{p:"De beunhaas zijn",e:"slecht (onofficieel) werk doen",em:"🐇🔨",k:"beunhaas",
+ v:"Een haas met een hamer bouwt jouw huis. Na één dag valt het dak eraf.",
+ o:"Een beunhaas werkte vroeger in een vak zonder lid te zijn van het gilde (de club van echte vaklui). Hij werkte vaak stiekem op zolder: 'beun' betekent zolder."},
+{p:"De bietenbrug op gaan",e:"mislukken",em:"🌉💥",k:"bietenbrug",
+ v:"Een vrachtwagen vol rode bieten rijdt over een wiebelig bruggetje – krak! – en alles stort in het water."},
+{p:"De biezen pakken",e:"vertrekken",em:"🏃🌾",k:"biezen",
+ v:"Iemand grijpt snel een bos riet (biezen) onder zijn arm en rent weg zonder gedag te zeggen."},
+{p:"De bokkenpruik op hebben",e:"Kwaad zijn",em:"🐐😠",k:"bokkenpruik",
+ v:"Je oom draagt een pruik van stinkend geitenhaar en kijkt de hele dag chagrijnig en boos."},
+{p:"De dans ontspringen",e:"Aan problemen ontsnappen",em:"💃🦘",k:"dans",
+ v:"Iedereen moet een gevaarlijke dans doen op hete kolen, maar jij springt net op tijd over het hek en bent weg."},
+{p:"De dood of de gladiolen",e:"Alles op Alles zetten",em:"💀🌸",k:"gladiolen",
+ v:"Een gladiator staat in de arena: óf hij gaat dood, óf hij krijgt een enorme bos gladiolen. Er is niets ertussen."},
+{p:"De eerste viool spelen",e:"De belangrijkste willen zijn",em:"🎻👑",k:"viool",
+ v:"Een violist staat op zijn stoel, speelt keihard en duwt de rest van het orkest van het podium.",
+ o:"In een orkest leidt de eerste violist de andere muzikanten."},
+{p:"De gedoodverfde winnaar",e:"Duidelijke favoriet",em:"🏆🎨",k:"gedoodverfde",
+ v:"De naam van de winnaar is al op de beker geschilderd – nog vóór de wedstrijd begint.",
+ o:"Doodverf is de eerste laag verf van een schilderij. Daarmee staat de vorm al vast, nog voordat het schilderij klaar is."},
+{p:"De handen in onschuld wassen",e:"Zeggen dat je onschuldig bent.",em:"🧼🙌",k:"onschuld",
+ v:"Iemand staat midden in de rommel en wast heel lang en heel opvallend zijn handen: 'Ik? Ik heb niets gedaan!'",
+ o:"Uit de Bijbel: Pontius Pilatus waste zijn handen om te laten zien dat hij niet schuldig was aan de dood van Jezus."},
+{p:"De hele rataplan",e:"Alles bij elkaar",em:"🥁",k:"rataplan",
+ v:"Een trommelaar loopt voorop – rataplan! – en achter hem marcheert álles mee: stoelen, pannen, de kat.",
+ t:"Rataplan, reutemeteut en santenkraam: drie gekke woorden met dezelfde betekenis. Leer ze als één groepje."},
+{p:"De hele reutemeteut",e:"Alles bij elkaar",em:"🧺",k:"reutemeteut",
+ v:"Iemand sleept een gigantische zak met al zijn rommel het huis uit: 'Neem de hele reutemeteut maar mee!'",
+ t:"Hoort bij: de hele rataplan en de hele santenkraam."},
+{p:"De hele santenkraam",e:"Alles bij elkaar",em:"🛒⛪",k:"santenkraam",
+ v:"Een marktkraam vol heiligenbeeldjes valt om. Alle beeldjes rollen tegelijk over de straat.",
+ o:"Santen zijn heiligenbeeldjes. Een santenkraam was een kraam die zulke beeldjes verkocht."},
+{p:"De hort op gaan",e:"weggaan (positief)",em:"🎉🚲",k:"hort",
+ v:"Je springt met een feesthoed op je fiets en gaat vrolijk de stad in."},
+{p:"De kat de bel aanbinden",e:"Een moelijke probleem als eerst aanpaken.",em:"🐱🔔",k:"bel",
+ v:"Honderd muizen willen een bel om de nek van de kat hangen. Maar wie durft als eerste naar die grote kat te lopen?",
+ o:"Uit een oude fabel: de muizen willen de kat een bel omdoen, zodat ze hem horen aankomen. Maar niemand durft het te doen.",
+ s:"een moeilijk probleem als eerste aanpakken"},
+{p:"De klos zijn",e:"Pech hebben / de schuld krijgen",em:"🧵😩",k:"klos",
+ v:"Iedereen rent weg, alleen jij blijft staan, vastgebonden aan een grote klos garen. Jij krijgt de schuld."},
+{p:"De kluts kwijt zijn",e:"In de war zijn.",em:"🌀😵",k:"kluts",
+ v:"Je zoekt wanhopig in al je zakken naar je 'kluts' – maar je weet niet eens wat een kluts is. Totaal in de war!"},
+{p:"De knoop doorhakken",e:"Een beslissing nemen",em:"🪓",k:"knoop",
+ v:"Een gigantische knoop die niemand los krijgt. Jij pakt een bijl en – hak! – klaar, besloten.",
+ o:"Alexander de Grote kreeg de 'Gordiaanse knoop' niet los en hakte hem met zijn zwaard door."},
+{p:"De kogel is door de kerk",e:"een beslissing is genomen",em:"⛪💥",k:"kerk",
+ v:"Een kanonskogel vliegt dwars door de kerk. Dat kun je niet meer terugdraaien: het is gebeurd."},
+{p:"De kool en de geit sparen",e:"Niemand voor het hoofd willen stoten",em:"🥬🐐",k:"geit",
+ v:"Een boer moet een geit en een kool samen in een bootje meenemen, zonder dat de geit de kool opeet. Iedereen moet tevreden blijven.",
+ t:"Het lijkt op een oude puzzel: een boer moet een wolf, een geit en een kool over de rivier brengen, zonder dat er iets wordt opgegeten."},
+{p:"De kuierlatten nemen",e:"Weggaan",em:"🦵🚶",k:"kuierlatten",
+ v:"Iemand bindt twee lange houten latten onder zijn benen en loopt met reuzenstappen weg.",
+ o:"Kuieren betekent rustig wandelen. 'Latten' is een grappig woord voor benen."},
+{p:"De laatste zullen de eerste zijn",c:"De laatsten zullen de eersten zijn",e:"wie nu achterstaat, kan later vooraan komen.",em:"🐌🏆",k:"eersten",
+ v:"Een slak komt als allerlaatste over de finish – en dan draait de hele uitslag om: de slak staat bovenaan op het podium.",
+ o:"Uit de Bijbel (Mattheüs): 'Zo zullen de laatsten de eersten zijn.'"},
+{p:"De lakens uitdelen",e:"de baas zijn",em:"🛏️👑",k:"lakens",
+ v:"Een koningin staat bij een enorme stapel lakens en bepaalt precies wie welk bed krijgt."},
+{p:"De Hammon dienen",c:"De Mammon dienen",e:"Heel erg bezig zijn met geld",em:"💰🙇",k:"Mammon",
+ v:"Iemand knielt elke dag voor een gouden berg geld en poetst elke munt, alsof het geld een god is.",
+ o:"In de Bijbel is Mammon het geld of de rijkdom, gezien als een soort afgod."},
+{p:"De pisang zijn",e:"pech hebben (de pineut zijn)",em:"🍌😫",k:"pisang",
+ v:"Je glijdt uit over een gigantische bananenschil en valt precies in een plas modder. Pech!",
+ t:"Pisang is een ander woord voor banaan."},
+{p:"De plaat poetsen",e:"Weggaan",em:"🧽💨",k:"plaat",
+ v:"Iemand poetst nog snel één glimmende plaat en is dan – zoef! – ineens verdwenen."},
+{p:"De plak zwaaien",e:"de baas zijn",em:"🏓👨‍🏫",k:"plak",
+ v:"Een strenge meester zwaait met een grote houten plak boven de klas. Iedereen doet wat hij zegt.",
+ o:"De plak was vroeger een houten plankje waarmee een schoolmeester kinderen op hun hand sloeg."},
+{p:"De pijp uitgaan",e:"doodgaan",em:"⚰️",k:"pijp",
+ v:"Het vuurtje in de pijp van opa gaat uit – en zijn leven ook."},
+{p:"De Rubicon oversteken",e:"Een beslissing nemen waar je niet makkelijk van terug kunt.",em:"🏞️⚔️",k:"Rubicon",
+ v:"Een generaal stapt met een groot leger door een riviertje. Achter hem stort de brug in: terug kan niet meer.",
+ o:"Julius Caesar stak in 49 voor Christus met zijn leger de rivier de Rubicon over. Daarmee begon een burgeroorlog."},
+{p:"De schepen achter zich verbranden",e:"Zorgen dat je niet meer terug komt",em:"🚢🔥",k:"schepen",
+ v:"Een legeraanvoerder steekt al zijn eigen schepen in brand. Nu kan niemand meer terugvaren.",
+ o:"Volgens oude verhalen lieten legeraanvoerders hun schepen verbranden, zodat hun soldaten niet konden vluchten."},
+{p:"De spits afbijten",e:"Als eerste iets doen",em:"🥇🏹",k:"spits",
+ v:"Een soldaat rent helemaal voorop en krijgt als eerste de klappen van de vijand.",
+ o:"De spits is de voorkant van een leger. Wie in de spits loopt, krijgt de eerste klappen.",
+ t:"Ook goed: het spits afbijten (dat is zelfs de oudste vorm)."},
+{p:"De staf breken over iets",e:"veel kritiek op geven",em:"🦯💥",k:"staf",
+ v:"Een rechter breekt woedend een lange houten stok in tweeën boven het hoofd van de verdachte: 'Schuldig!'",
+ o:"Vroeger brak een rechter een staf (stok) boven een veroordeelde. Dat betekende: het oordeel is slecht voor jou."},
+{p:"De teerling is geworpen",e:"En beslissing is genomen en het gaat niet terug.",em:"🎲",k:"teerling",
+ v:"Een reusachtige dobbelsteen rolt over het plein. Niemand kan hem nog tegenhouden.",
+ o:"Teerling = dobbelsteen. Julius Caesar zou dit gezegd hebben toen hij de Rubicon overstak: 'Alea iacta est.'",
+ s:"Een beslissing"},
+{p:"De tering naar de nering zeten",c:"De tering naar de nering zetten",e:"je uitgaven inpassen",em:"👛⚖️",k:"nering",
+ v:"Iemand verdient één euro en wil een gouden auto kopen. Nee! Zijn uitgaven moeten passen bij zijn portemonnee.",
+ o:"Tering = wat je uitgeeft. Nering = wat je verdient (met je winkel of je werk).",
+ t:"Tering rijmt op nering."},
+{p:"De vuurproef doorstaan",e:"een moelijke test succesfol doen",em:"🔥✅",k:"vuurproef",
+ v:"Je loopt dwars door een muur van vlammen en komt er aan de andere kant zonder één schrammetje uit.",
+ o:"In de middeleeuwen moest iemand soms een test met vuur doen om te 'bewijzen' dat hij onschuldig was.",
+ s:"moeilijke, succesvol"},
+{p:"De ware jacob vinden",e:"juiste persoon vinden",em:"💘🐸",k:"jacob",
+ v:"Je kust duizend kikkers, en de duizend-en-eerste is Jacob: precies de goede!"},
+{p:"De zak krijgen",e:"ontslagen worden (to get fired)",em:"👜🚪",k:"zak",
+ v:"De baas gooit een grote zak met al jouw spullen naar je toe en wijst naar de deur.",
+ o:"Volgens een bekende uitleg kreeg een knecht vroeger bij ontslag zijn zak met spullen mee."},
+{p:"Door de mand vallen",e:"ontmaskeerd worden",em:"🧺🎭",k:"mand",
+ v:"Een man met een nepsnor wordt in een mand omhoog getrokken. De bodem scheurt, hij valt eruit en zijn snor valt eraf.",
+ o:"Volgens een oud verhaal werd een minnaar in een mand naar het raam van zijn geliefde getrokken. Was hij niet welkom, dan viel hij door de bodem."},
+{p:"Door de pomp gaan",e:"toegeven",em:"⛽🙇",k:"pomp",
+ v:"Na drie uur zeuren kruip je moe door een smalle waterpomp: 'Oké, oké, je krijgt je zin.'"},
+{p:"Door de wol geverfd zijn",e:"veel ervaring hebben",em:"🐑🎨",k:"wol",
+ v:"Een schaap is zó vaak geverfd dat zijn wol tot binnenin knalrood is. Dat gaat er nooit meer uit.",
+ o:"Wol die al vóór het spinnen geverfd wordt, houdt de kleur heel goed en heel lang."},
+{p:"Door de lint gaan",c:"Door het lint gaan",e:"heel boos worden.",em:"🎀🐂",k:"lint",
+ v:"Een woedende stier rent zó hard dat hij dwars door het afzetlint van de politie knalt."},
+/* ---- Pagina's 5 en 6 ---- */
+{p:"Een appelflauwte krijgen",e:"zich plotseling erg zwak voelen",em:"🍎😩",k:"appelflauwte",
+ v:"Een dame ziet een appel, roept 'Oooh!' en valt heel theatraal op de bank.",
+ n:"Vaak bedoeld als een gespeelde (nep)flauwte."},
+{p:"Een augiasstal uitmesten",e:"een grote rommel opruimen",em:"🐴💩",k:"augiasstal",
+ v:"Je staat tot je nek in de mest van duizend paarden en moet alles in één dag opruimen.",
+ o:"Uit de Griekse mythen: de held Herakles (Hercules) moest de vieze stallen van koning Augias in één dag schoonmaken."},
+{p:"Een blok aan het been",e:"Iemand dat je ernstig belemmert",em:"⛓️🦵",k:"blok",
+ v:"Je wilt rennen, maar aan je enkel zit een blok hout zo groot als een koelkast.",
+ o:"Vroeger maakte men een houten blok vast aan het been van een gevangene of een dier, zodat hij niet kon weglopen."},
+{p:"Een brug te ver",e:"Iets dat te moelijk is",em:"🌉✋",k:"brug",
+ v:"Je springt over één brug, twee bruggen, drie… en bij de vierde val je in het water.",
+ o:"'Een brug te ver' is ook de titel van een film over de Slag om Arnhem (1944). De brug bij Arnhem bleek niet te veroveren.",
+ s:"moeilijk"},
+{p:"Een hard gelag",e:"Iets wat erg teleurstellend of pijnlijk is",em:"🧾😖",k:"gelag",
+ v:"Na een gezellige avond krijg je de rekening: één miljoen euro. Au!",
+ o:"Een gelag was vroeger de rekening in een café."},
+{p:"Een hart onder de riem steken",e:"Iemand moed geven",em:"❤️💪",k:"riem",
+ v:"Je stopt een groot rood hart achter de riem van je vriend. Meteen staat hij rechtop en voelt hij zich sterk."},
+{p:"Een kat in de zak kopen",e:"Iets kopen dat veel slechter blijkt dan verwacht.",em:"🐱🛍️",k:"kat",
+ v:"Je koopt op de markt een zak met 'een lekker konijn'. Thuis springt er een boze, blazende kat uit.",
+ o:"Volgens een oud verhaal verkochten oplichters op de markt een kat in een zak, en zeiden ze dat er een konijn in zat."},
+{p:"Een kater hebben",e:"spijt hebben na iets",em:"🐈😵",k:"kater",
+ v:"Na het feest zit er een grote, zware kater op je hoofd. Hij miauwt de hele dag: 'Had je dat maar niet gedaan!'",
+ n:"Ook: je ziek voelen na te veel alcohol."},
+{p:"Een kink in de kabel",e:"Een onverwacht probleem",em:"➰⚓",k:"kink",
+ v:"Een dik scheepstouw schiet door een katrol, maar ineens zit er een knik in: alles staat stil.",
+ o:"Uit de scheepvaart: een kink is een knik of draai in een touw of kabel. Dan loopt het touw vast."},
+{p:"Een kolfje naar zijn hand",e:"Iets wat iemand heel goed ligt",em:"🏑✋",k:"kolfje",
+ v:"Je pakt een stok die zó perfect in je hand past dat je elke bal raak slaat.",
+ o:"Bij het oude Nederlandse balspel 'kolf' koos elke speler een stok (een kolf) die precies bij hem paste."},
+{p:"Een luis in de pels",e:"Iemand die kritiek levert en lastig doet",em:"🐻🐜",k:"luis",
+ v:"Een reusachtige beer krabt en krabt, maar dat ene kleine luisje in zijn vacht blijft bijten.",
+ o:"Een pels is een vacht (bont) van een dier."},
+{p:"Een opgelegd pandoer",e:"Iets wat al van tevoren vaststaat",em:"🃏✅",k:"pandoer",
+ v:"Je speelt kaart, maar je hebt alle azen al in je hand. Je hebt al gewonnen voordat het spel begint.",
+ o:"Pandoer is een Nederlands kaartspel. 'Opgelegd' betekent waarschijnlijk: je legt je kaarten open op tafel, omdat je toch zeker wint."},
+{p:"Een schot voor de boeg",e:"Een waarschuwing",em:"🚢💥",k:"boeg",
+ v:"Een kanonskogel plonst vlak voor de neus van een piratenschip in het water: 'Stop, of de volgende is raak!'",
+ o:"De boeg is de voorkant van een schip. Een schot vlak voor de boeg was een waarschuwing aan een ander schip."},
+{p:"Een slag om de arm houden",e:"Nog een mogelijkheid openhouden",em:"💪🧗",k:"arm",
+ v:"Je springt van een rots, maar je houdt een touw stevig om je arm gedraaid – voor het geval dat."},
+{p:"Een steek laten vallen",e:"Een fout maken",em:"🧶😬",k:"steek",
+ v:"Oma breit een sjaal van tien meter, laat één steek vallen – en de hele sjaal valt uit elkaar.",
+ o:"Bij het breien: als je een steek laat vallen, zit er een fout (een gat) in je werk."},
+{p:"Een stok achter de deur",e:"Een dreiging of reden om iets te doen",em:"🏒🚪",k:"stok",
+ v:"Achter de deur staat een gigantische stok. Je ziet hem staan… en je ruimt maar snel je kamer op."},
+{p:"Een teken aan de wand",e:"Een waarschuwing",em:"✋🧱",k:"wand",
+ v:"Tijdens een feest verschijnt er een spookhand die vurige letters op de muur schrijft. Iedereen schrikt.",
+ o:"Uit de Bijbel (Daniël): tijdens een feest schreef een hand een waarschuwing op de muur van het paleis van koning Belsazar."},
+{p:"Een tipje van de sluier oplichten",e:"Een klein deel van iets onthullen",em:"👰🔍",k:"sluier",
+ v:"Een bruid tilt héél langzaam één hoekje van haar sluier op. Je ziet alleen het puntje van haar neus."},
+{p:"Een uiltje knappen",e:"Een dutje doen",em:"🦉😴",k:"uiltje",
+ v:"Een uil valt midden op de dag in slaap op je bureau en snurkt keihard."},
+{p:"Een vreemde eend in de bijt",e:"Iemand dat niet bij de rest past\n↳ Een uitzondering",em:"🦆🦩",k:"eend",
+ v:"Tussen tien gewone eenden in een gat in het ijs zwemt ineens een roze flamingo.",
+ o:"Een bijt is een gat in het ijs, waar eenden in de winter zwemmen."},
+{p:"Een wassen neus",e:"Iets wat weinig voor telt",em:"👃🕯️",k:"wassen",
+ v:"Een man heeft een neus van kaarsvet. In de zon smelt hij weg: het stelt helemaal niets voor.",
+ o:"Wassen betekent: van was (kaarsvet). Een neus van was is nep: hij lijkt echt, maar is het niet."},
+{p:"Een wet van Meden en Perzen",e:"Een regel waar absoluut niet van wordt afgeweken.",em:"📜🔒",k:"Perzen",
+ v:"Een koning hakt zijn wet in een stenen muur van tien meter hoog. Niemand kan er ooit nog een letter aan veranderen.",
+ o:"Uit de Bijbel (Daniël en Ester): de wetten van de Meden en de Perzen mochten nooit veranderd worden."},
+{p:"Een wit voetje halen",e:"Slijmen (proberen een goed induk te maken)",em:"🦶⚪",k:"voetje",
+ v:"Iemand loopt met één spierwitte, glimmende voet naar de juf en zegt: 'Wat ziet u er mooi uit vandaag!'",
+ s:"indruk"},
+{p:"Eendracht maakt macht",e:"Door samen te werken bereik je meer",em:"🐜🤝",k:"macht",
+ v:"Eén mier kan bijna niets tillen, maar duizend mieren samen dragen een hele taart weg.",
+ o:"'Eendracht maakt macht' is de wapenspreuk (het motto) van België."},
+{p:"Eenheidsworst",e:"alles is hetzelfde",em:"🌭🌭",k:"worst",
+ v:"In de winkel liggen duizend worsten: allemaal even lang, even dik en met precies dezelfde smaak."},
+{p:"Eerst het zuur, dan het zoet",e:"eerst hard werken voordat je van je beloning geniet.",em:"🍋🍰",k:"zuur",
+ v:"Je moet eerst tien zure citroenen opeten, en dán krijg je de grootste taart van de wereld."},
+{p:"Er is geen kruid tegen gewassen",e:"Er is niets aan te doen",em:"🌿🤷",k:"kruid",
+ v:"Een dokter zoekt in de grootste kruidentuin van de wereld, maar geen enkel plantje helpt.",
+ t:"Bijna hetzelfde als 'Daar is geen kruid tegen gewassen'."},
+{p:"Ergens de pee in hebben",e:"geen zin",em:"😒",k:"pee",
+ v:"Je zit op de bank, armen over elkaar, met een gezicht als een zure citroen: 'Ik heb er zó de pee in.'"},
+{p:"Ergens een boom over opzetten",e:"lang over iets praten",em:"🌳🗣️",k:"boom",
+ v:"Twee mensen praten zó lang over één onderwerp dat er ondertussen een hele boom naast hen is gegroeid."},
+{p:"Ergens een donkerbruin vermoeden van hebben",e:"denken dat its waar is",em:"🕵️🍫",k:"donkerbruin",
+ v:"Een detective ziet chocola rond de mond van zijn zoon. Hij heeft een heel donkerbruin vermoeden wie de taart heeft opgegeten.",
+ s:"iets"},
+{p:"Ergens een lans voor breken",e:"voor iemand steunen",em:"🏇🛡️",k:"lans",
+ v:"Een ridder galoppeert op zijn paard en breekt zijn lans op een vijand – alleen om op te komen voor zijn vriend.",
+ o:"Bij riddertoernooien vochten ridders met lansen, vaak voor de eer van iemand anders."},
+{p:"Ergens een slaatje uit slaan",e:"voordeel hebben",em:"🥗💶",k:"slaatje",
+ v:"Je slaat met een hamer op een probleem, en er vliegt een bakje salade vol euromunten uit."},
+{p:"Ergens een stokje voor steken",e:"Iets tegenhouden",em:"🚪🥢",k:"stokje",
+ v:"Een inbreker wil de deur openmaken, maar jij steekt snel een stokje door de klink: de deur gaat niet meer open.",
+ o:"Vroeger stak men een stokje door de klink van een deur, zodat niemand hem kon openen."},
+{p:"Ergens een zware dobber aan hebben",e:"veel moeite hebben",em:"🎣😓",k:"dobber",
+ v:"Aan je hengel hangt een dobber zo zwaar als een koelkast. Je trekt en trekt, maar hij komt bijna niet boven.",
+ o:"Een dobber is het drijvertje aan een vislijn."},
+{p:"Ergens garen bij spinnen",e:"flink voordeel halen",em:"🕷️💰",k:"garen",
+ v:"Een spin spint geen web, maar meters gouden draad. Ze wordt er schatrijk van.",
+ o:"Vroeger verdienden veel mensen geld met het spinnen van garen (draad)."},
+{p:"Ergens geen been in te zien",c:"Ergens geen been in zien",e:"geen probleem in zien",em:"🐟👀",k:"been",
+ v:"Je eet een grote vis en ziet nergens een graatje of botje. Geen enkel probleem: hap maar!"},
+{p:"Ergens horendol van worden",e:"gek worden",em:"📯🤪",k:"horendol",
+ v:"Iemand blaast de hele dag op een hoorn naast je oor. Je rent rondjes en wordt helemaal dol."},
+{p:"Ergens lak aan hebben",e:"willen niks mee te doen",em:"💅🤷",k:"lak",
+ v:"De juf roept je naam, maar jij lakt rustig je nagels en kijkt niet eens op.",
+ n:"Meestal bedoeld: je trekt je er niets van aan; het kan je niets schelen."},
+{p:"Ergens met de pet naar gooien",e:"slecht werken",em:"🧢🎯",k:"pet",
+ v:"In plaats van je huiswerk te maken, gooi je je pet naar je schrift en hoop je dat het zo klaar is."},
+{p:"Ergens mordicus tegen zijn",e:"absoluut tegen zijn",em:"🙅🦷",k:"mordicus",
+ v:"Iemand bijt in de tafelpoot en laat niet meer los: 'Ik ben er TEGEN!'",
+ o:"Mordicus is Latijn en betekent: bijtend, met de tanden. Je bijt je vast in je mening."},
+{p:"Ergens van balen",e:"vinden iets heel vervelend",em:"😩🌾",k:"balen",
+ v:"Op je hoofd vallen tien zware balen hooi. Je zucht heel diep: 'Wat een gedoe.'"},
+{p:"Fluitje van een cent",e:"makkelijke taak.",em:"😗🎶",k:"cent",
+ v:"Je koopt voor één cent een fluitje, blaast één keer – en de hele klus is al klaar."},
+{p:"Franse slag",e:"slordig gedaan (messy)",em:"🖌️🌀",k:"slag",
+ v:"Een schilder verft de muur met één snelle zwaai: de helft is wit, de rest zit op de vloer en op de kat."},
+{p:"Geen blad voor de mond nemen",e:"je mening zeggen",em:"🍃🗣️",k:"blad",
+ v:"Iedereen houdt een groot blad voor zijn mond, maar jij gooit het weg en zegt luid wat je denkt."},
+/* ---- Pagina's 7 en 8 ---- */
+{p:"Geen cent te makken hebben",e:"arm zijn",em:"👛🕳️",k:"makken",
+ v:"Je draait je portemonnee om en er valt alleen een mot uit. Nul cent."},
+{p:"Geld over de balk smijten",e:"geld uitgeven / verspillen",em:"💸",k:"balk",
+ v:"Iemand staat op een stoel en gooit handenvol briefjes van 100 euro over een houten balk aan het plafond."},
+{p:"Gelijke monniken, gelijke kappen",e:"iedereen gelijk behandelen",em:"🧥🧥🧥",k:"kappen",
+ v:"Honderd monniken staan in een rij, en allemaal hebben ze precies dezelfde bruine kap op.",
+ o:"Monniken in een klooster droegen allemaal dezelfde kleding met een kap. Niemand kreeg iets extra's."},
+{p:"Gepokt en Gemazeld",e:"veel ervaring hebben",em:"🦠💪",k:"Gemazeld",
+ v:"Een stoere zeeman heeft álle ziektes al gehad en lacht: 'Mij krijg je niet meer klein!'",
+ o:"Wie de pokken en de mazelen had overleefd, kon tegen een stootje: hij was gehard."},
+{p:"Gewogen en te licht bevonden",e:"beoordeelt wordt op iets",em:"⚖️🎈",k:"licht",
+ v:"Je stapt op een gigantische weegschaal – en je weegt minder dan een veertje. Afgekeurd!",
+ o:"Uit de Bijbel (Daniël): op de muur stond onder andere het woord 'tekel': gewogen en te licht bevonden.",
+ n:"De kern: je bent beoordeeld en je bent níet goed genoeg.",
+ s:"beoordeeld"},
+{p:"Goed in de slappe was zitten",e:"veel geld hebben",em:"🛁💰",k:"slappe",
+ v:"Iemand ligt lekker in een badkuip – niet vol water, maar vol bankbiljetten."},
+{p:"Gulden middenweg",e:"een compromis maken",em:"🛣️✨",k:"Gulden",
+ v:"Links een ravijn, rechts een ravijn – en precies in het midden ligt een gouden weg.",
+ o:"Gulden betekent hier: van goud. De beste weg ligt precies tussen de twee uitersten in."},
+{p:"Heilig boontje",e:"Iemand die braaf is (goody two shoes)",em:"😇🌱",k:"boontje",
+ v:"Een boontje met een stralende ring boven zijn hoofd zegt: 'Ik heb nog nooit iets fout gedaan.'"},
+{p:"Het achter de ellebogen hebben",e:"stiekem",em:"🤫💪",k:"ellebogen",
+ v:"Iemand lacht lief naar je, maar achter zijn ellebogen houdt hij stiekem een waterpistool verstopt."},
+{p:"Het boetekleed aantrekken",e:"Iedereen ziet dat je iets slecht hebt gedaan. to confess. Schuld bekennen.",em:"👘🙏",k:"boetekleed",
+ v:"Iemand trekt een lelijke jutezak aan met de tekst 'IK WAS HET' en loopt zo door de hele stad.",
+ o:"Vroeger droegen mensen die spijt hadden van hun zonden een eenvoudig, speciaal kleed: het boetekleed."},
+{p:"Het bijltje erbij neergooien",e:"opgeven",em:"🪓🏳️",k:"bijltje",
+ v:"Een houthakker gooit zuchtend zijn bijltje in het gras: 'Ik stop ermee!'"},
+{p:"Het in Keulen horen donderen",e:"zeer verbaasd zijn",em:"⛈️😮",k:"Keulen",
+ v:"Je staat in Amsterdam en ineens hoor je het onweer in Keulen, honderden kilometers verderop. Je mond valt open.",
+ t:"Keulen is een stad in Duitsland."},
+{p:"Het kaf van het koren scheiden",e:"je ziet als een persoon slecht of goed is.",em:"🌾💨",k:"kaf",
+ v:"Een boer gooit een berg graan in de wind: het lichte, waardeloze kaf waait weg, het goede koren blijft liggen.",
+ o:"Kaf is het lichte, waardeloze omhulsel van graankorrels. Men scheidde het kaf van het goede koren."},
+{p:"Het leeuwendeel krijgen",e:"het grootste stuk",em:"🦁🍰",k:"leeuwendeel",
+ v:"Een leeuw krijgt de hele taart, en de andere dieren krijgen alleen de kruimels.",
+ o:"Uit een oude fabel van Aesopus: de leeuw jaagt samen met andere dieren, maar neemt zelf (bijna) alles."},
+{p:"Het loodje leggen",e:"dood gaan",em:"⚰️🔩",k:"loodje",
+ v:"Een loodgieter laat een loodzwaar blok lood op zijn voet vallen en ligt meteen plat."},
+{p:"Het onderspijt delven",c:"Het onderspit delven",e:"verliezen",em:"⛏️😞",k:"onderspit",
+ v:"Twee mannen graven een sloot. De verliezer moet helemaal onderin graven, tot zijn nek in de modder.",
+ o:"Bij het graven van een sloot stond één man boven en één man onderin, in de modder. Die onderste had het zwaarste werk: hij 'delfde het onderspit'."},
+{p:"Het regent pijpenstelen",e:"het regent heel hard.",em:"🌧️☔",k:"pijpenstelen",
+ v:"Uit de lucht vallen geen druppels, maar duizenden lange, dunne pijpjes die op je paraplu kletteren.",
+ o:"Een pijpensteel is het lange, dunne deel van een ouderwetse (stenen) pijp. Harde regen lijkt op lange, dunne strepen."},
+{p:"Het spits afbijten",e:"Ergens aan beginnen (eerste zijn)",em:"🥇",k:"spits",
+ v:"Hetzelfde beeld als bij 'De spits afbijten': jij rent helemaal voorop en bent de allereerste.",
+ t:"Deze uitdrukking staat twee keer op je papier. Allebei goed: 'het spits afbijten' (oudste vorm) en 'de spits afbijten'."},
+{p:"Het spoor bijster zijn",e:"de kluts kwijt zijn",em:"🐕❓",k:"bijster",
+ v:"Een speurhond snuffelt aan een spoor, maar ineens is het spoor weg. Hij draait rondjes en weet niet meer waar hij is.",
+ o:"Bijster betekent hier: kwijt. Het spoor bijster zijn = de weg kwijt zijn."},
+/* ---- Laatste blad ---- */
+{p:"Het zwaard van Damocles",e:"Iets een dreiging is (smth that can threaten you).",em:"🗡️😰",k:"Damocles",
+ v:"Je zit op een troon en boven je hoofd hangt een enorm zwaard aan één paardenhaar. Elk moment kan het vallen.",
+ o:"Een Grieks verhaal: Damocles mocht één dag koning spelen, maar boven zijn hoofd hing een zwaard aan één haar."},
+{p:"Heel hangijzer",c:"Heet hangijzer",e:"moelijker kwestie",em:"🔥🍲",k:"Heet",
+ v:"Een ijzeren haak boven het vuur gloeit knalrood. Niemand durft hem vast te pakken.",
+ o:"Een hangijzer hing boven het haardvuur; daar hingen ketels en pannen aan. Het ijzer werd gloeiend heet, dus je moest oppassen.",
+ s:"moeilijke kwestie"},
+{p:"Honger maakte rauwe bonen zoet",c:"Honger maakt rauwe bonen zoet",e:"als je heel veel honger hebt",em:"🤤🍬",k:"bonen",
+ v:"Je hebt drie dagen niets gegeten en eet een zak harde, rauwe bonen op alsof het snoep is.",
+ n:"Bedoeld: als je honger hebt, vind je alles lekker."},
+{p:"Huishouden van Jan Steen",e:"grote rommel",em:"🖼️🏚️",k:"Steen",
+ v:"Een huis waar de kat op tafel staat, de baby met pannen speelt en iedereen tegelijk zingt en schreeuwt.",
+ o:"Jan Steen was een Nederlandse schilder uit de 17e eeuw. Hij schilderde vaak drukke, rommelige huishoudens."},
+{p:"Iemand aan de dijk zetten",e:"Iemand wegsturen",em:"🚪🌧️",k:"dijk",
+ v:"Een baas tilt een werknemer op en zet hem buiten op de dijk, in de regen en de wind.",
+ n:"Vaak bedoeld als: iemand ontslaan."},
+{p:"Iemand de das omdoen",e:"Iemand in grote problemen helpen",em:"👔😵",k:"das",
+ v:"Je trekt de stropdas van iemand zó strak aan dat hij bijna geen adem meer krijgt.",
+ n:"'In de problemen helpen' betekent hier: ín de problemen brengen (dus niet: iemand uit de problemen halen)."},
+{p:"Iemand de handschoen toewerpen",e:"iemand uitdagen",em:"🧤⚔️",k:"handschoen",
+ v:"Een ridder smijt zijn ijzeren handschoen voor de voeten van een andere ridder: 'Vecht dan!'",
+ o:"Een ridder gooide vroeger zijn handschoen voor iemands voeten om hem uit te dagen voor een gevecht."},
+{p:"Iemand de loef afsteken",e:"De baas zijn, beter dan iemand zijn",em:"⛵🏁",k:"loef",
+ v:"Twee zeilschepen racen. Het ene vaart vlak voor het andere langs en pikt al zijn wind in. Dat schip ligt stil.",
+ o:"Uit de scheepvaart: de loef is de kant waar de wind vandaan komt. Wie die kant 'afsteekt', neemt de ander de wind af."},
+{p:"Iemand een loer draaien",e:"Iemand voor het gek houden",em:"🦊🌀",k:"loer",
+ v:"Een sluwe vos laat je vrolijk rondjes draaien, en ondertussen steelt hij je broodje."},
+{p:"Iemand een oor aannaaien",e:"Iemand bedriegen / voor het gek houden",em:"👂🧵",k:"oor",
+ v:"Terwijl je slaapt, naait iemand een gigantisch ezelsoor aan je hoofd. Je loopt er de hele dag mee rond."},
+{p:"Iemand een poets bakken",e:"een gemene grap",em:"🎂😈",k:"poets",
+ v:"Je bakt een prachtige taart voor je broer – met zout in plaats van suiker."},
+{p:"Iemand een vlieg afvangen",e:"een kans van iemand ontnemen",em:"🐸✋",k:"vlieg",
+ v:"Een kikker steekt net zijn tong uit naar een vlieg – maar jij grijpt de vlieg vlak voor zijn neus weg."},
+{p:"Iemand hekelen",e:"Iemand openlijk bekritiseren (negatief praten)",em:"🗯️",k:"hekelen",
+ v:"Iemand haalt een kam met scherpe ijzeren pinnen door jouw werk, en het hele dorp kijkt mee.",
+ o:"Een hekel is een kam met scherpe ijzeren pinnen. Daarmee kamde men vroeger vlas. Hekelen = hard en scherp bekritiseren."},
+{p:"Iemand in de luren leggen",e:"Iemand voor de gek houden",em:"👶🧷",k:"luren",
+ v:"Je wikkelt een volwassen man als een baby in een luier, en hij merkt het niet eens.",
+ o:"Luren is een oud woord voor luiers. Je behandelt iemand dus als een baby."},
+{p:"Iemand in het ootje nemen",e:"Iemand voor de gek houden",em:"⭕😜",k:"ootje",
+ v:"Iedereen staat in een grote kring (een O) om je heen en plaagt je om de beurt.",
+ o:"Een ootje is een kleine letter o: een kringetje. Men vormde een kring om iemand heen en hield hem dan voor de gek."},
+{p:"Iemand met een kluitje in het riet sturen",e:"iemand wegsturen",em:"🐕🌾",k:"kluitje",
+ v:"Je gooit een klontje aarde ver het riet in. De hond rent erachteraan en zoekt naar een bal die er niet is.",
+ o:"Zo stuurde men vroeger een hond weg: je gooide een kluitje (aarde) in het riet en de hond ging zoeken.",
+ n:"Meestal bedoeld: iemand wegsturen met een vage belofte of een smoesje."},
+{p:"Iemand mores leren",e:"Duidelijk maken hoe iemand moet zich gedragen.",em:"👨‍🏫☝️",k:"mores",
+ v:"Een strenge leraar met een opgeheven vinger leert een zaal vol ongemanierde reuzen 'dank u wel' zeggen.",
+ o:"Mores is Latijn voor 'zeden': goede manieren."},
+{p:"Iemand of iets aan de kaak stellen",e:"openlijk kritiek leveren",em:"📢",k:"kaak",
+ v:"Hetzelfde beeld als bij 'Aan de kaak stellen': iemand staat aan de schandpaal op de markt en iedereen wijst.",
+ o:"De kaak was vroeger een schandpaal."},
+{p:"Iemand om de tuin leiden",e:"voor de gek houden",em:"🌳🔄",k:"tuin",
+ v:"Je loopt hand in hand met iemand rondjes om een tuin. Hij denkt dat hij een lange wandeling maakt, maar hij staat nog steeds bij zijn eigen huis."},
+{p:"Iemand op de korrel nemen",e:"Iemand bekritiseren",em:"🎯",k:"korrel",
+ v:"Iemand legt aan met een groot geweer en richt precies op jou – maar hij schiet alleen met kritiek.",
+ o:"De korrel is het kleine richtpunt op de loop van een geweer. Wie iemand op de korrel neemt, richt op hem."},
+{p:"Iemand op stang jagen",e:"Iemand boos maken.",em:"🐴😤",k:"stang",
+ v:"Iemand trekt steeds aan het ijzertje in de mond van een paard. Het paard steigert van woede.",
+ o:"De stang is het ijzeren staafje in de mond van een paard (het bit). Trek je daar hard aan, dan wordt het paard onrustig."}
+];
+
+const BLOCKS=[
+ {name:"Pagina's 1 en 2",short:"Pag. 1–2",from:0,to:23},
+ {name:"Pagina's 3 en 4",short:"Pag. 3–4",from:23,to:73},
+ {name:"Pagina's 5 en 6",short:"Pag. 5–6",from:73,to:117},
+ {name:"Pagina's 7 en 8",short:"Pag. 7–8",from:117,to:136},
+ {name:"Laatste blad (zonder kopje)",short:"Laatste blad",from:136,to:157}
+];
+
+/* Groepen (toegevoegd): uitdrukkingen met (bijna) dezelfde betekenis */
+const GROUPS=[
+ {n:"Voor de gek houden",em:"🤡",m:["Iemand een loer draaien","Iemand een oor aannaaien","Iemand in de luren leggen","Iemand in het ootje nemen","Iemand om de tuin leiden","Iemand een poets bakken"]},
+ {n:"Weggaan",em:"🚶",m:["De biezen pakken","De hort op gaan","De kuierlatten nemen","De plaat poetsen"]},
+ {n:"Wegsturen of ontslagen worden",em:"🚪",m:["Iemand aan de dijk zetten","Iemand met een kluitje in het riet sturen","De zak krijgen"]},
+ {n:"Doodgaan",em:"⚰️",m:["Het loodje leggen","De pijp uitgaan"]},
+ {n:"Verliezen of mislukken",em:"📉",m:["Het onderspijt delven","De bietenbrug op gaan","Bot vangen"]},
+ {n:"De baas zijn of de beste zijn",em:"👑",m:["De lakens uitdelen","De plak zwaaien","De eerste viool spelen","Iemand de loef afsteken"]},
+ {n:"Een beslissing nemen",em:"🎲",m:["De knoop doorhakken","De kogel is door de kerk","De Rubicon oversteken","De teerling is geworpen","De schepen achter zich verbranden"]},
+ {n:"Kritiek geven",em:"📢",m:["Aan de kaak stellen","Iemand of iets aan de kaak stellen","Iemand hekelen","Iemand op de korrel nemen","De staf breken over iets","Een luis in de pels"]},
+ {n:"Boos",em:"😠",m:["De bokkenpruik op hebben","Door de lint gaan","Iemand op stang jagen"]},
+ {n:"Veel ervaring",em:"🎓",m:["Door de wol geverfd zijn","Gepokt en Gemazeld"]},
+ {n:"Geld",em:"💶",m:["Geen cent te makken hebben","Goed in de slappe was zitten","Geld over de balk smijten","De tering naar de nering zeten","De Hammon dienen","Daar is schraalhans keukenmeester","Boter bij de vis","Bij iemand in het krijt staan"]},
+ {n:"Voordeel en winst",em:"📈",m:["Ergens een slaatje uit slaan","Ergens garen bij spinnen","Dat legt hem geen weideren","Het leeuwendeel krijgen"]},
+ {n:"Makkelijk, of het komt goed",em:"🍰",m:["Dat gat van een leien Dakje","Dat is het hele eireneten","Fluitje van een cent","Een kolfje naar zijn hand","Dat komt voor de bakker"]},
+ {n:"Moeilijk, of een probleem",em:"🧗",m:["Heel hangijzer","Een brug te ver","Een kink in de kabel","Ergens een zware dobber aan hebben","Een blok aan het been","Een hard gelag","De kat de bel aanbinden"]},
+ {n:"Waarschuwing of dreiging",em:"⚠️",m:["Een schot voor de boeg","Een teken aan de wand","Een stok achter de deur","Het zwaard van Damocles"]},
+ {n:"Schuld en pech",em:"😬",m:["De klos zijn","De pisang zijn","Boter op je hoofd hebben","De handen in onschuld wassen","Het boetekleed aantrekken","Door de mand vallen"]},
+ {n:"In de war of verbaasd",em:"😵",m:["De kluts kwijt zijn","Het spoor bijster zijn","Ergens horendol van worden","Het in Keulen horen donderen","Buiten westen raken"]},
+ {n:"Alles bij elkaar",em:"🧺",m:["De hele rataplan","De hele reutemeteut","De hele santenkraam"]},
+ {n:"Alles geven",em:"💯",m:["Alle registers opentrekken","De dood of de gladiolen"]},
+ {n:"Begrijpen en ontdekken",em:"💡",m:["Als een kwartje gevallen is","Ergens een donkerbruin vermoeden van hebben","Een tipje van de sluier oplichten","Het kaf van het koren scheiden"]},
+ {n:"Braaf, of slijmen",em:"😇",m:["Brave Hendrik","Heilig boontje","Een wit voetje halen","Aan de leiband lopen"]},
+ {n:"Een goede indruk maken",em:"✨",m:["Blazoen oppoetsen","Een wit voetje halen"]},
+ {n:"Slordig of nutteloos",em:"🙄",m:["Franse slag","Ergens met de pet naar gooien","De beunhaas zijn","Chef Lege Dozen","Een wassen neus","Dat zet geen zoden aan de dijk"]},
+ {n:"Rommel en chaos",em:"🧹",m:["Huishouden van Jan Steen","Een augiasstal uitmesten","De beer is los"]},
+ {n:"Geen zin, of tegen zijn",em:"🙅",m:["Ergens de pee in hebben","Ergens van balen","Ergens lak aan hebben","Ergens mordicus tegen zijn","Ergens een stokje voor steken"]},
+ {n:"Er is niets aan te doen",em:"🤷",m:["Daar is geen kruid tegen gewassen","Er is geen kruid tegen gewassen"]},
+ {n:"Staat al vast",em:"📌",m:["Een opgelegd pandoer","De gedoodverfde winnaar","Een wet van Meden en Perzen"]},
+ {n:"Toegeven of opgeven",em:"🏳️",m:["Bakzeil halen","Door de pomp gaan","Het bijltje erbij neergooien"]},
+ {n:"Samen en eerlijk",em:"🤝",m:["Eendracht maakt macht","Gelijke monniken, gelijke kappen","Gulden middenweg","De kool en de geit sparen","Botje bij botje leggen"]},
+ {n:"Steunen en moed geven",em:"💪",m:["Een hart onder de riem steken","Ergens een lans voor breken"]},
+ {n:"Als eerste beginnen",em:"🥇",m:["De spits afbijten","Het spits afbijten"]},
+ {n:"Iemand uitdagen of dwarszitten",em:"⚔️",m:["Iemand de handschoen toewerpen","Iemand een vlieg afvangen","Iemand de das omdoen"]},
+ {n:"Drinken",em:"🍷",m:["Aan Bacchus offeren","Boven je theewater zijn","Een kater hebben"]},
+ {n:"Slapen en flauwvallen",em:"😴",m:["Een uiltje knappen","Een appelflauwte krijgen","Buiten westen raken"]},
+ {n:"Goed of fout?",em:"⚖️",m:["Dat klopt als een bus","Dat kan niet door de beugel","Gewogen en te licht bevonden","De vuurproef doorstaan"]}
+];
+/* paren die te veel op elkaar lijken: nooit als fout antwoord naast elkaar */
+const XPAIRS=[["Bij iemand in het krijt staan","Boter op je hoofd hebben"],["Ergens een stokje voor steken","Een blok aan het been"]];
+
+/* =====================================================================
+   VOORBEREIDING
+   ===================================================================== */
+RAW.forEach((it,i)=>{it.id=i;it.b=BLOCKS.findIndex(B=>i>=B.from&&i<B.to);});
+const byP=new Map(RAW.map(it=>[it.p,it.id]));
+GROUPS.forEach(g=>{g.ids=g.m.map(p=>byP.get(p)).filter(x=>x!==undefined);});
+const gOf=RAW.map(()=>[]);
+GROUPS.forEach((g,gi)=>g.ids.forEach(id=>gOf[id].push(gi)));
+const xSet=new Set();
+XPAIRS.forEach(([a,b])=>{const x=byP.get(a),y=byP.get(b);if(x!=null&&y!=null){xSet.add(x+'-'+y);xSet.add(y+'-'+x);}});
+
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function escBr(s){return esc(s).replace(/\n/g,'<br>');}
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function fold(s){return String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');}
+function norm(s){return fold(s).replace(/[^a-z0-9]+/g,' ').replace(/\b(iemand|iets|een|de|het|je|zijn|is)\b/g,' ').replace(/\s+/g,' ').trim();}
+const sayText=it=>it.c||it.p;
+function conflict(i,j){
+  if(i===j)return true;
+  if(gOf[i].some(g=>gOf[j].includes(g)))return true;
+  if(xSet.has(i+'-'+j))return true;
+  if(norm(RAW[i].e)===norm(RAW[j].e))return true;
+  if(norm(sayText(RAW[i]))===norm(sayText(RAW[j])))return true;
+  return false;
+}
+
+/* ---------- opslag ---------- */
+const KEY='uitdrukkingen-oefenen-v1';
+const DEF_SET={tts:true,readM:false,slow:false,fcDir:'p',order:'smart',qDir:'p',qN:'10',czMode:'choice',cover:false};
+let S={box:{},err:{},set:Object.assign({},DEF_SET),blocks:[],hard:false};
+try{const raw=localStorage.getItem(KEY);if(raw){const o=JSON.parse(raw);S.box=o.box||{};S.err=o.err||{};S.set=Object.assign({},DEF_SET,o.set||{});S.blocks=Array.isArray(o.blocks)?o.blocks:[];S.hard=!!o.hard;}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+const box=i=>S.box[i]||0;
+const isHard=i=>(S.err[i]||0)>0&&box(i)<4;
+function up(i){S.box[i]=Math.min(5,Math.max(1,box(i))+1);}
+function down(i){S.box[i]=1;S.err[i]=(S.err[i]||0)+1;}
+
+/* ---------- voorlezen ---------- */
+const TTS={
+  ok:('speechSynthesis' in window)&&('SpeechSynthesisUtterance' in window),
+  voice:null,
+  pick(){
+    if(!this.ok)return;
+    let vs=[];try{vs=speechSynthesis.getVoices()||[];}catch(e){}
+    this.voice=vs.find(v=>/^nl[-_]NL/i.test(v.lang))||vs.find(v=>/^nl([-_]|$)/i.test(v.lang))||null;
+    renderVoiceInfo();
+  },
+  init(){
+    if(!this.ok)return;
+    this.pick();
+    try{speechSynthesis.addEventListener('voiceschanged',()=>this.pick());}catch(e){speechSynthesis.onvoiceschanged=()=>this.pick();}
+  },
+  speak(text){
+    if(!this.ok||!text)return;
+    try{
+      const u=new SpeechSynthesisUtterance(cleanSpeech(text));
+      u.lang=this.voice?this.voice.lang:'nl-NL';
+      if(this.voice)u.voice=this.voice;
+      u.rate=S.set.slow?0.7:0.95;
+      if(speechSynthesis.speaking||speechSynthesis.pending){
+        speechSynthesis.cancel();
+        setTimeout(()=>{try{speechSynthesis.speak(u);}catch(e){}},90);
+      }else speechSynthesis.speak(u);
+    }catch(e){}
+  }
+};
+function cleanSpeech(t){return String(t).replace(/↳/g,' ').replace(/\s\/\s/g,', ').replace(/\s+/g,' ').trim();}
+function autoPhrase(i){if(S.set.tts&&i!=null)TTS.speak(sayText(RAW[i]));}
+function autoMeaning(i){if(S.set.readM&&i!=null)TTS.speak(RAW[i].e);}
+function speakItem(i){TTS.speak(sayText(RAW[i]));}
+
+/* ---------- kleine bouwstenen ---------- */
+function fixChip(it){return it.c?`<div class="fixline"><span class="chip-fix">✏️ Juiste schrijfwijze: <b>${esc(it.c)}</b></span></div>`:'';}
+function dots(i){const b=box(i);let h=`<span class="dots" title="Doos ${b} van 5" aria-label="Doos ${b} van 5">`;for(let k=1;k<=5;k++)h+=`<i class="${k<=b?'f b'+b:''}"></i>`;return h+'</span>';}
+function xrow(l,html){return `<div class="xrow"><span class="lbl">${l}</span><span>${html}</span></div>`;}
+function extrasHTML(it,opt){
+  opt=opt||{};let h='';
+  if(it.c&&!opt.noFix)h+=xrow('✏️ Juiste schrijfwijze',`<b>${esc(it.c)}</b>`);
+  h+=xrow('🎨 Overdreven beeld – stel je dit heel groot en gek voor',esc(it.v));
+  if(!opt.mini){
+    if(it.o)h+=xrow('📜 Herkomst',esc(it.o));
+    if(it.t)h+=xrow('💡 Ezelsbruggetje',esc(it.t));
+  }
+  if(it.n)h+=xrow('⚠️ Let op (betekenis)',esc(it.n));
+  if(!opt.mini){
+    if(it.s)h+=xrow('✏️ Spelling van woorden in je uitleg',esc(it.s));
+    const g=gOf[it.id].map(gi=>GROUPS[gi].em+' '+GROUPS[gi].n);
+    if(g.length)h+=xrow('🧩 Groep',esc(g.join('  ·  ')));
+  }
+  return `<div class="extra"><div class="xhead">✨ Toegevoegd – staat niet op je papier</div>${h}</div>`;
+}
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('show'),1900);}
+function emptyMsg(){
+  return `<div class="card center"><p><b>Er zijn geen uitdrukkingen in deze keuze.</b></p>${S.hard?'<p>Je hebt (nog) geen lastige uitdrukkingen. 🎉</p>':''}<button class="btn primary" data-act="showall">Toon alle uitdrukkingen</button></div>`;
+}
+
+/* ---------- keuze (filter) ---------- */
+let TF=null; // tijdelijke keuze: {name, ids:Set}
+function pool(){
+  let ids=TF?[...TF.ids]:RAW.filter(it=>!S.blocks.length||S.blocks.includes(it.b)).map(it=>it.id);
+  if(S.hard)ids=ids.filter(isHard);
+  return ids;
+}
+const FILTER_TABS=['cards','quiz','cloze','match','list'];
+function renderFilters(){
+  const f=$('#filters');
+  const show=FILTER_TABS.includes(TAB);
+  f.hidden=!show; if(!show)return;
+  let h='<span class="flabel">Oefen met:</span>';
+  if(TF){h+=`<button type="button" class="fchip tf" data-f="tf" title="Weghalen">${esc(TF.name)} ✕</button>`;}
+  else{
+    h+=`<button type="button" class="fchip ${!S.blocks.length?'on':''}" data-f="all">Alles (${RAW.length})</button>`;
+    BLOCKS.forEach((B,bi)=>{h+=`<button type="button" class="fchip ${S.blocks.includes(bi)?'on':''}" data-f="b${bi}">${esc(B.short)} (${B.to-B.from})</button>`;});
+  }
+  const nh=RAW.filter(it=>isHard(it.id)).length;
+  h+=`<button type="button" class="fchip hard ${S.hard?'on':''}" data-f="hard">⚠️ Lastig (${nh})</button>`;
+  h+=`<span class="fcount">= ${pool().length} uitdrukkingen</span>`;
+  f.innerHTML=h;
+}
+$('#filters').addEventListener('click',e=>{
+  const b=e.target.closest('[data-f]');if(!b)return;
+  const f=b.dataset.f;
+  if(f==='tf'){TF=null;}
+  else if(f==='all'){S.blocks=[];}
+  else if(f==='hard'){S.hard=!S.hard;}
+  else{const bi=+f.slice(1);const k=S.blocks.indexOf(bi);if(k>=0)S.blocks.splice(k,1);else S.blocks.push(bi);if(S.blocks.length===BLOCKS.length)S.blocks=[];}
+  save();filterChanged();
+});
+const DIRTY={cards:true,cloze:true,match:true};
+function filterChanged(){DIRTY.cards=DIRTY.cloze=DIRTY.match=true;renderFilters();VIEWS[TAB].show();}
+function setTemp(name,ids){TF={name,ids:new Set(ids)};S.hard=false;save();DIRTY.cards=DIRTY.cloze=DIRTY.match=true;}
+
+/* =====================================================================
+   START
+   ===================================================================== */
+function startShow(){
+  const el=$('#v-start');
+  const total=RAW.length;
+  const cnt=[0,0,0,0,0,0];RAW.forEach(it=>cnt[box(it.id)]++);
+  const learned=cnt[4]+cnt[5];
+  const nh=RAW.filter(it=>isHard(it.id)).length;
+  const names=['Nog niet geoefend','Doos 1 – moeilijk','Doos 2','Doos 3','Doos 4','Doos 5 – kun je goed'];
+  let bar='<div class="pbar" aria-hidden="true">';for(let b=0;b<=5;b++)if(cnt[b])bar+=`<span class="b${b}" style="width:${(cnt[b]/total*100).toFixed(2)}%"></span>`;bar+='</div>';
+  let leg='<div class="pleg">';for(let b=0;b<=5;b++)leg+=`<span><i class="b${b}"></i>${names[b]}: <b>${cnt[b]}</b></span>`;leg+='</div>';
+  el.innerHTML=`
+  <div class="card">
+    <h2>Hoi! 👋</h2>
+    <p>Hier oefen je alle <b>${total}</b> uitdrukkingen van je blaadjes. Je leert ze met <b>5 geheugentechnieken</b>. Je voortgang wordt bewaard in deze browser.</p>
+    <div class="row"><button class="btn primary" data-goto="cards">🃏 Begin met de kaarten</button><button class="btn" data-goto="quiz">🎯 Doe een quiz</button></div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">Wat komt van je papier, en wat is toegevoegd?</h3>
+    <div class="legend">
+      <div><div class="plabel">📄 Van je papier</div><div class="paper">Blauwe letters op lijntjespapier zijn precies jouw tekst (ook met kleine schrijffouten).</div></div>
+      <div><div class="plabel">✨ Toegevoegd</div><div class="extra" style="margin-top:0">Alles in een oranje vak met stippellijn staat níet op je papier: beelden, herkomst, tips, groepen en de juiste schrijfwijze. De plaatjes (emoji) zijn ook toegevoegd.</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">📊 Je voortgang</h3>
+    <p><b>${learned}</b> van de ${total} zitten in doos 4 of 5 (goed geleerd).${nh?` <b>${nh}</b> zijn nog lastig.`:''}</p>
+    ${bar}${leg}
+    <p class="muted small">Elke uitdrukking zit in een doos. Goed antwoord: één doos hoger. Fout antwoord: terug naar doos 1. Uitdrukkingen in de lage dozen komen vaker terug.</p>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">🧠 De 5 geheugentechnieken</h3>
+    <div class="tech">
+      <div class="techitem"><b>1. 🃏 Flitskaarten met herhaling (Leitner-systeem)</b>
+        <div>Lees de kaart, denk aan het antwoord, draai om en zeg eerlijk of je het wist. Wat je fout had, komt snel terug. Wat je goed weet, zie je minder vaak.</div>
+        <div class="row"><button class="btn sm" data-goto="cards">Naar Kaarten</button></div></div>
+      <div class="techitem"><b>2. 🎨 Overdrijven en visualiseren</b>
+        <div>Bij elke uitdrukking staat een gek, overdreven beeld en een plaatje. Maak het beeld in je hoofd zo groot, druk en raar mogelijk. Gekke beelden onthoud je veel beter.</div>
+        <div class="row"><button class="btn sm" data-goto="list">Bekijk de beelden in de Lijst</button></div></div>
+      <div class="techitem"><b>3. 📜 Herkomst-verhaaltjes</b>
+        <div>Bij veel uitdrukkingen staat waar ze vandaan komen. Als je het verhaal snapt, wordt de betekenis logisch – en logische dingen vergeet je niet snel.</div>
+        <div class="row"><button class="btn sm" data-goto="cards">Lees ze op de achterkant van de kaarten</button></div></div>
+      <div class="techitem"><b>4. 🧩 Groeperen op betekenis</b>
+        <div>Uitdrukkingen met (bijna) dezelfde betekenis staan samen in een groep, bijvoorbeeld "Weggaan" of "Voor de gek houden". Zo leer je er meerdere tegelijk.</div>
+        <div class="row"><button class="btn sm" data-goto="groups">Naar Groepen</button></div></div>
+      <div class="techitem"><b>5. 🎯 Jezelf testen (actief ophalen)</b>
+        <div>Jezelf overhoren werkt veel beter dan alleen lezen. Doe de quiz, vul het ontbrekende woord in, speel het koppelspel of dek in de lijst de betekenis af.</div>
+        <div class="row"><button class="btn sm" data-goto="quiz">Quiz</button><button class="btn sm" data-goto="cloze">Aanvullen</button><button class="btn sm" data-goto="match">Koppelen</button></div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">🔊 Voorlezen</h3>
+    <p class="small">Horen + zien + hardop nazeggen = beter onthouden. De knop 🔊 bovenaan zet het automatisch voorlezen aan of uit.</p>
+    <label class="switch"><input type="checkbox" id="setTts" ${S.set.tts?'checked':''}><span><b>Lees elke nieuwe uitdrukking automatisch voor</b> (bij een nieuwe kaart, vraag of tegel)</span></label>
+    <label class="switch"><input type="checkbox" id="setReadM" ${S.set.readM?'checked':''}><span>Lees ook de betekenis voor, als die verschijnt</span></label>
+    <label class="switch"><input type="checkbox" id="setSlow" ${S.set.slow?'checked':''}><span>Langzaam voorlezen</span></label>
+    <p class="small muted" id="voiceInfo"></p>
+    <p class="small muted">De stem leest altijd de juiste schrijfwijze voor.</p>
+    <button class="btn sm" data-act="testvoice">🔊 Test de stem</button>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">🗓️ Plan voor de toets</h3>
+    <ol class="plan">
+      <li>Oefen elke dag 15–20 minuten. Dat werkt beter dan één keer heel lang.</li>
+      <li>Kaarten: kies bovenaan één deel (bijvoorbeeld "Pag. 1–2") en oefen tot de meeste kaarten in doos 3 of hoger zitten. Doe dan het volgende deel.</li>
+      <li>Quiz en Aanvullen: test daarna alles door elkaar.</li>
+      <li>Kies bovenaan <b>⚠️ Lastig</b> en oefen alleen die.</li>
+      <li>De dag voor de toets: open de Lijst, zet "Betekenis afdekken" aan en zeg elke betekenis hardop.</li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0">⚙️ Opnieuw beginnen</h3>
+    <p class="small muted">Dit wist alle dozen en fouten. Je instellingen blijven.</p>
+    <button class="btn sm" data-act="reset">🗑️ Wis mijn voortgang</button>
+  </div>`;
+  renderVoiceInfo();
+}
+function renderVoiceInfo(){
+  const v=$('#voiceInfo');if(!v)return;
+  if(!TTS.ok){v.textContent='Deze browser kan helaas niet voorlezen.';return;}
+  if(TTS.voice){v.textContent='Stem: '+TTS.voice.name+' ('+TTS.voice.lang+')';}
+  else{v.textContent='Er is (nog) geen Nederlandse stem gevonden op dit apparaat. Het voorlezen kan dan een vreemde uitspraak hebben. Tip: zet een Nederlandse stem aan in de instellingen van je telefoon of computer (spraak / tekst-naar-spraak).';}
+}
+$('#v-start').addEventListener('change',e=>{
+  const t=e.target;
+  if(t.id==='setTts'){S.set.tts=t.checked;updateTtsBtn();}
+  else if(t.id==='setReadM'){S.set.readM=t.checked;}
+  else if(t.id==='setSlow'){S.set.slow=t.checked;}
+  save();
+});
+
+/* =====================================================================
+   KAARTEN
+   ===================================================================== */
+const FC={cur:null,flipped:false,hist:[]};
+function cardsShow(){
+  const el=$('#v-cards');
+  if(!el.dataset.init){
+    el.innerHTML=`<div class="fcwrap">
+      <div class="toolbar">
+        <div><span class="tlabel">Voorkant:</span><span class="seg" id="fcDirSeg"><button type="button" data-fcdir="p">Uitdrukking</button><button type="button" data-fcdir="m">Betekenis</button></span></div>
+        <div><span class="tlabel">Volgorde:</span><span class="seg" id="fcOrdSeg"><button type="button" data-order="smart">Slim (herhalen)</button><button type="button" data-order="seq">Op volgorde</button></span></div>
+      </div>
+      <div id="fcBox"></div></div>`;
+    el.dataset.init='1';
+  }
+  $$('#fcDirSeg button').forEach(b=>b.classList.toggle('on',b.dataset.fcdir===S.set.fcDir));
+  $$('#fcOrdSeg button').forEach(b=>b.classList.toggle('on',b.dataset.order===S.set.order));
+  const P=pool();
+  if(DIRTY.cards||FC.cur==null||!P.includes(FC.cur)){DIRTY.cards=false;fcNext();}
+  else fcRender(false);
+}
+function fcPick(P){
+  if(S.set.order==='seq'){
+    const s=P.slice().sort((a,b)=>a-b);
+    if(FC.cur==null)return s[0];
+    const nx=s.find(x=>x>FC.cur);return nx!==undefined?nx:s[0];
+  }
+  const W=[5,8,4,2,1,0.4];
+  const recent=FC.hist.slice(-Math.min(5,P.length-1));
+  let c=P.filter(i=>!recent.includes(i));if(!c.length)c=P.slice();
+  let tot=0;c.forEach(i=>tot+=W[box(i)]);
+  let r=Math.random()*tot;
+  for(const i of c){r-=W[box(i)];if(r<=0)return i;}
+  return c[c.length-1];
+}
+function fcNext(){
+  const P=pool();
+  if(!P.length){FC.cur=null;fcRender(false);return;}
+  FC.cur=fcPick(P);FC.hist.push(FC.cur);if(FC.hist.length>60)FC.hist.shift();
+  FC.flipped=false;fcRender(true);
+  if(S.set.fcDir==='p')autoPhrase(FC.cur);else autoMeaning(FC.cur);
+}
+function fcFlip(){
+  if(FC.cur==null||FC.flipped)return;
+  FC.flipped=true;fcRender(true);
+  if(S.set.fcDir==='p')autoMeaning(FC.cur);else autoPhrase(FC.cur);
+}
+function fcGrade(g){
+  const i=FC.cur;if(i==null||!FC.flipped)return;
+  if(g===0)down(i);else if(g===1)S.box[i]=Math.max(1,box(i));else up(i);
+  save();renderFilters();fcNext();
+}
+function boxLine(){
+  const P=pool();const c=[0,0,0,0,0,0];P.forEach(i=>c[box(i)]++);
+  return `In deze keuze: nieuw ${c[0]} · doos 1: ${c[1]} · doos 2: ${c[2]} · doos 3: ${c[3]} · doos 4: ${c[4]} · doos 5: ${c[5]}`;
+}
+function fcRender(anim){
+  const w=$('#fcBox');if(!w)return;
+  if(FC.cur==null){w.innerHTML=emptyMsg();return;}
+  const it=RAW[FC.cur];const B=BLOCKS[it.b];
+  const meta=`<div class="meta"><span class="tag">${esc(B.short)}</span><span>${dots(it.id)} doos ${box(it.id)}</span></div>`;
+  const phraseBig=`<div class="emoji" aria-hidden="true">${it.em}</div><div class="paper big">${esc(it.p)}</div>${fixChip(it)}`;
+  const meaningBig=`<div class="plabel">📄 Betekenis (van je papier)</div><div class="paper big">${escBr(it.e)}</div>`;
+  let face,ctrl;
+  if(!FC.flipped){
+    face=S.set.fcDir==='p'
+      ?`${meta}${phraseBig}<div class="tapnote">Wat betekent dit? Denk eerst na – tik dan op de kaart.</div>`
+      :`${meta}<div class="q-ask">Welke uitdrukking hoort bij deze betekenis?</div>${meaningBig}<div class="tapnote">Denk eerst na – tik dan op de kaart.</div>`;
+    ctrl=`<div class="row"><button type="button" class="btn primary" data-act="flip">↻ Draai om</button><button type="button" class="btn" data-act="say">🔊 Luister</button></div>
+          <button type="button" class="btn ghost sm" data-act="skip">Sla over ➜</button>`;
+  }else{
+    face=`${meta}${phraseBig}${meaningBig}${extrasHTML(it,{noFix:true})}`;
+    ctrl=`<div class="grade"><button type="button" class="btn g0" data-g="0">✗ Wist ik niet</button><button type="button" class="btn g1" data-g="1">≈ Twijfel</button><button type="button" class="btn g2" data-g="2">✓ Wist ik!</button></div>
+          <button type="button" class="btn ghost sm" data-act="say">🔊 Luister nog eens</button>`;
+  }
+  w.innerHTML=`<div class="card fc ${FC.flipped?'back':''} ${anim?'flipin':''}" id="fcCard" ${FC.flipped?'':'role="button" tabindex="0" aria-label="Kaart. Tik om om te draaien."'}>${face}</div>
+    <div class="fcctrl">${ctrl}</div>
+    <div class="boxline">${boxLine()}</div>
+    <div class="kbd">Toetsen: spatie = omdraaien · 1 / 2 / 3 = beoordelen · pijl rechts = overslaan</div>`;
+}
+$('#v-cards').addEventListener('click',e=>{
+  const t=e.target;
+  const d=t.closest('[data-fcdir]');if(d){S.set.fcDir=d.dataset.fcdir;save();DIRTY.cards=true;cardsShow();return;}
+  const o=t.closest('[data-order]');if(o){S.set.order=o.dataset.order;save();$$('#fcOrdSeg button').forEach(b=>b.classList.toggle('on',b.dataset.order===S.set.order));return;}
+  const g=t.closest('[data-g]');if(g){fcGrade(+g.dataset.g);return;}
+  const a=t.closest('[data-act]');
+  if(a){const act=a.dataset.act;
+    if(act==='flip')fcFlip();
+    else if(act==='skip')fcNext();
+    else if(act==='say'&&FC.cur!=null)speakItem(FC.cur);
+    return;}
+  if(t.closest('#fcCard')&&!FC.flipped)fcFlip();
+});
+
+/* =====================================================================
+   QUIZ
+   ===================================================================== */
+const QZ={st:'setup',list:[],idx:0,score:0,wrong:[],q:null};
+function pickDistractors(i,n){
+  const out=[];
+  for(const j of shuffle(RAW.map(x=>x.id))){
+    if(out.length>=n)break;
+    if(conflict(i,j))continue;
+    if(out.some(k=>conflict(k,j)))continue;
+    out.push(j);
+  }
+  return out;
+}
+function quizShow(){quizRender();}
+function quizStart(){
+  const P=pool();if(!P.length){quizRender();return;}
+  const n=S.set.qN==='all'?P.length:Math.min(+S.set.qN,P.length);
+  QZ.list=shuffle(P).slice(0,n);QZ.idx=0;QZ.score=0;QZ.wrong=[];QZ.st='run';qzNew();
+}
+function qzNew(){
+  const i=QZ.list[QZ.idx];
+  const dir=S.set.qDir==='mix'?(Math.random()<.5?'p':'m'):S.set.qDir;
+  QZ.q={i,dir,opts:shuffle([i,...pickDistractors(i,3)]),chosen:null};
+  quizRender();
+  if(dir==='p')autoPhrase(i);else autoMeaning(i);
+}
+function qzAnswer(k){
+  const q=QZ.q;if(!q||q.chosen!=null||k<0||k>=q.opts.length)return;
+  q.chosen=q.opts[k];
+  if(q.chosen===q.i){QZ.score++;up(q.i);}else{down(q.i);QZ.wrong.push(q.i);}
+  save();renderFilters();quizRender();
+  if(q.dir==='p')autoMeaning(q.i);else autoPhrase(q.i);
+}
+function qzNext(){QZ.idx++;if(QZ.idx>=QZ.list.length){QZ.st='done';quizRender();window.scrollTo({top:0,behavior:'smooth'});}else{qzNew();window.scrollTo({top:0,behavior:'smooth'});}}
+function quizRender(){
+  const el=$('#v-quiz');
+  if(QZ.st==='setup'){
+    const P=pool();
+    const n=S.set.qN==='all'?P.length:Math.min(+S.set.qN,P.length);
+    const segD=[['p','Uitdrukking → betekenis'],['m','Betekenis → uitdrukking'],['mix','Door elkaar']].map(([v,l])=>`<button type="button" class="${S.set.qDir===v?'on':''}" data-qdir="${v}">${l}</button>`).join('');
+    const segN=[['10','10'],['20','20'],['50','50'],['all','Alle']].map(([v,l])=>`<button type="button" class="${S.set.qN===v?'on':''}" data-qn="${v}">${l}</button>`).join('');
+    el.innerHTML=`<div class="card"><h2>🎯 Quiz</h2>
+      <p>Kies het goede antwoord uit 4 mogelijkheden. Je ziet meteen of het goed is.</p>
+      <div class="toolbar"><div><div class="tlabel">Soort vraag:</div><span class="seg">${segD}</span></div></div>
+      <div class="toolbar"><div><div class="tlabel">Aantal vragen:</div><span class="seg">${segN}</span></div></div>
+      ${P.length?`<button type="button" class="btn primary wide" data-act="qstart">Start de quiz (${n} vragen)</button>`:emptyMsg()}
+      <p class="muted small">Tip: kies bovenaan welke pagina's je wilt oefenen.</p></div>`;
+    return;
+  }
+  if(QZ.st==='done'){
+    const n=QZ.list.length;const pct=n?Math.round(QZ.score/n*100):0;
+    const msg=pct>=90?'Super! Je bent er bijna klaar voor. 🎉':pct>=70?'Goed bezig! Oefen de fouten nog even.':pct>=50?'Op de goede weg. Oefen de fouten met de kaarten.':'Geen probleem: oefen eerst met de kaarten en probeer het dan opnieuw.';
+    const uniq=[...new Set(QZ.wrong)];
+    el.innerHTML=`<div class="card center"><div class="bigscore">${QZ.score} / ${n}</div><div><b>${pct}% goed</b></div><p>${msg}</p>
+      <div class="row"><button type="button" class="btn primary" data-act="qagain">↻ Nog een keer</button><button type="button" class="btn" data-act="qsetup">Andere instellingen</button></div>
+      ${uniq.length?`<h3>Deze moet je nog oefenen (${uniq.length}):</h3><div class="wlist">${uniq.map(i=>`<div class="wi"><div class="ink"><b>${esc(RAW[i].p)}</b></div>${fixChip(RAW[i])}<div class="paper">${escBr(RAW[i].e)}</div></div>`).join('')}</div>
+      <button type="button" class="btn primary wide" data-act="qwrong">🃏 Oefen deze fouten met de kaarten</button>`:''}</div>`;
+    return;
+  }
+  const q=QZ.q;const it=RAW[q.i];const n=QZ.list.length;
+  const answered=q.chosen!=null;const ok=answered&&q.chosen===q.i;
+  const prompt=q.dir==='p'
+    ?`<div class="emoji sm" aria-hidden="true">${it.em}</div><div class="paper big">${esc(it.p)}</div>${fixChip(it)}<div class="q-ask">Wat betekent deze uitdrukking?</div>`
+    :`<div class="q-ask" style="margin-top:0">Welke uitdrukking betekent:</div><div class="paper big">${escBr(it.e)}</div>`;
+  const opts=q.opts.map((o,k)=>{
+    let cls='';
+    if(answered){if(o===q.i)cls='ok';else if(o===q.chosen)cls='bad';else cls='dim';}
+    const txt=q.dir==='p'?escBr(RAW[o].e):esc(RAW[o].p);
+    return `<button type="button" class="opt ${cls}" data-k="${k}" ${answered?'disabled':''}><span class="num">${k+1}</span><span class="otext">${txt}</span></button>`;
+  }).join('');
+  let fb='';
+  if(answered){
+    fb=`<div class="fb ${ok?'good':'badfb'}">${ok?'✓ Goed zo!':'✗ Helaas, niet goed. Het goede antwoord is groen.'}</div>
+      ${q.dir==='m'?`<div class="paper">${esc(it.p)}</div>${fixChip(it)}`:''}
+      ${extrasHTML(it,{mini:true})}
+      <div class="row" style="margin-top:12px"><button type="button" class="btn primary" data-act="qnext">${QZ.idx+1>=n?'Bekijk je score ➜':'Volgende vraag ➜'}</button><button type="button" class="btn" data-act="qsay">🔊 Luister</button></div>`;
+  }
+  el.innerHTML=`<div class="qhead"><span>Vraag ${QZ.idx+1} van ${n}</span><span>Score: ${QZ.score}</span></div>
+    <div class="progress"><span style="width:${(QZ.idx/n*100).toFixed(1)}%"></span></div>
+    <div class="card">${prompt}
+      ${!answered&&q.dir==='p'?'<button type="button" class="btn ghost sm" data-act="qsay">🔊 Luister</button>':''}
+      <div class="opts">${opts}</div>${fb}</div>
+    <div class="row"><button type="button" class="btn ghost sm" data-act="qstop">Stop de quiz</button></div>
+    <div class="kbd">Toetsen: 1–4 = kiezen · Enter = volgende vraag</div>`;
+}
+$('#v-quiz').addEventListener('click',e=>{
+  const t=e.target;
+  const d=t.closest('[data-qdir]');if(d){S.set.qDir=d.dataset.qdir;save();quizRender();return;}
+  const nn=t.closest('[data-qn]');if(nn){S.set.qN=nn.dataset.qn;save();quizRender();return;}
+  const o=t.closest('[data-k]');if(o){qzAnswer(+o.dataset.k);return;}
+  const a=t.closest('[data-act]');if(!a)return;
+  const act=a.dataset.act;
+  if(act==='qstart'||act==='qagain')quizStart();
+  else if(act==='qnext')qzNext();
+  else if(act==='qsay'&&QZ.q)speakItem(QZ.q.i);
+  else if(act==='qsetup'||act==='qstop'){QZ.st='setup';quizRender();}
+  else if(act==='qwrong'){setTemp('Fouten uit de quiz',[...new Set(QZ.wrong)]);QZ.st='setup';go('cards');}
+});
+
+/* =====================================================================
+   AANVULLEN
+   ===================================================================== */
+const CZ={cur:null,ans:null,score:0,total:0,opts:[],hist:[]};
+function findKey(text,key){
+  const t=fold(text),k=fold(key);const isL=ch=>/[a-z]/.test(ch||'');
+  let from=0,first=-1;
+  for(;;){const i=t.indexOf(k,from);if(i<0)break;if(first<0)first=i;if(!isL(t[i-1])&&!isL(t[i+k.length]))return i;from=i+1;}
+  return first;
+}
+function clozeShow(){
+  const P=pool();
+  if(DIRTY.cloze||CZ.cur==null||!P.includes(CZ.cur)){DIRTY.cloze=false;czNext();}
+  else czRender();
+}
+function czNext(){
+  const P=pool();
+  if(!P.length){CZ.cur=null;czRender();return;}
+  const recent=CZ.hist.slice(-Math.min(6,P.length-1));
+  let c=P.filter(i=>!recent.includes(i));if(!c.length)c=P;
+  CZ.cur=c[Math.floor(Math.random()*c.length)];CZ.hist.push(CZ.cur);if(CZ.hist.length>60)CZ.hist.shift();
+  CZ.ans=null;
+  const key=RAW[CZ.cur].k;const ds=[];
+  for(const w of shuffle(RAW.map(x=>x.k))){if(ds.length>=3)break;if(fold(w)===fold(key))continue;if(ds.some(d=>fold(d)===fold(w)))continue;ds.push(w);}
+  CZ.opts=shuffle([key,...ds]);
+  czRender();
+  autoMeaning(CZ.cur);
+  if(S.set.czMode==='type'){const inp=$('#czIn');if(inp)inp.focus();}
+}
+function czAnswer(given){
+  if(CZ.ans||CZ.cur==null)return;
+  const it=RAW[CZ.cur];
+  const clean=s=>fold(s).replace(/[^a-z0-9]/g,'');
+  const ok=clean(given)!==''&&clean(given)===clean(it.k);
+  CZ.ans={ok,given:String(given)};CZ.total++;
+  if(ok){CZ.score++;up(it.id);}else down(it.id);
+  save();renderFilters();czRender();
+  autoPhrase(it.id);
+}
+function czRender(){
+  const el=$('#v-cloze');
+  const segM=[['choice','Kies het woord'],['type','Typ het woord']].map(([v,l])=>`<button type="button" class="${S.set.czMode===v?'on':''}" data-czmode="${v}">${l}</button>`).join('');
+  const head=`<div class="toolbar"><div><span class="tlabel">Hoe:</span><span class="seg">${segM}</span></div><div class="muted small">Goed: ${CZ.score} van ${CZ.total}</div></div>`;
+  if(CZ.cur==null){el.innerHTML=head+emptyMsg();return;}
+  const it=RAW[CZ.cur];const text=sayText(it);const pos=findKey(text,it.k);
+  const before=text.slice(0,pos),word=text.slice(pos,pos+it.k.length),after=text.slice(pos+it.k.length);
+  const gap=CZ.ans==null?'<span class="blank" aria-label="ontbrekend woord">&nbsp;</span>':`<span class="filled ${CZ.ans.ok?'ok':'bad'}">${esc(word)}</span>`;
+  const fixNote=it.c?`<div class="fixline"><span class="chip-fix">✏️ Hier staat de juiste schrijfwijze. Op je papier staat: <b>${esc(it.p)}</b></span></div>`:'';
+  let input='';
+  if(CZ.ans==null){
+    if(S.set.czMode==='choice')input=`<div class="wopts">${CZ.opts.map((w,k)=>`<button type="button" class="opt" data-w="${k}"><span class="num">${k+1}</span><span class="otext">${esc(w)}</span></button>`).join('')}</div>`;
+    else input=`<div class="typein"><input id="czIn" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Typ het ontbrekende woord" aria-label="Ontbrekend woord"><button type="button" class="btn primary" data-act="czcheck">Controleer</button></div>
+      <button type="button" class="btn ghost sm" data-act="czgive" style="margin-top:8px">Ik weet het niet</button>`;
+  }else{
+    const ok=CZ.ans.ok;
+    input=`<div class="fb ${ok?'good':'badfb'}">${ok?'✓ Goed zo!':`✗ Het goede woord is: <b>${esc(word)}</b>`}${!ok&&S.set.czMode==='type'&&CZ.ans.given.trim()?` <span class="muted">(jij typte: ${esc(CZ.ans.given)})</span>`:''}</div>
+      ${extrasHTML(it,{mini:true,noFix:true})}
+      <div class="row" style="margin-top:12px"><button type="button" class="btn primary" data-act="cznext">Volgende ➜</button><button type="button" class="btn" data-act="czsay">🔊 Luister</button></div>`;
+  }
+  el.innerHTML=`${head}<div class="card"><div class="q-ask" style="margin-top:0">Welk woord ontbreekt?</div>
+    <div class="paper big">${esc(before)}${gap}${esc(after)}</div>${fixNote}
+    <div class="plabel">📄 Betekenis (van je papier) – als hint</div><div class="paper">${escBr(it.e)}</div>
+    ${input}</div>
+    <div class="kbd">Toetsen: 1–4 = kiezen · Enter = controleren / volgende</div>`;
+}
+$('#v-cloze').addEventListener('click',e=>{
+  const t=e.target;
+  const m=t.closest('[data-czmode]');if(m){S.set.czMode=m.dataset.czmode;save();czRender();if(S.set.czMode==='type'&&!CZ.ans){const inp=$('#czIn');if(inp)inp.focus();}return;}
+  const w=t.closest('[data-w]');if(w){czAnswer(CZ.opts[+w.dataset.w]);return;}
+  const a=t.closest('[data-act]');if(!a)return;
+  const act=a.dataset.act;
+  if(act==='czcheck'){const inp=$('#czIn');czAnswer(inp?inp.value:'');}
+  else if(act==='czgive')czAnswer('');
+  else if(act==='cznext')czNext();
+  else if(act==='czsay'&&CZ.cur!=null)speakItem(CZ.cur);
+});
+
+/* =====================================================================
+   KOPPELEN
+   ===================================================================== */
+const MT={ids:[],L:[],R:[],selL:null,selR:null,done:new Set(),mist:0,t0:0,end:0,busy:false};
+function matchShow(){if(DIRTY.match||!MT.ids.length){DIRTY.match=false;mtNew();}else mtRender();}
+function mtNew(){
+  const ids=[];
+  for(const i of shuffle(pool())){if(ids.length>=5)break;if(ids.some(j=>conflict(i,j)))continue;ids.push(i);}
+  MT.ids=ids;MT.L=shuffle(ids);MT.R=shuffle(ids);MT.selL=MT.selR=null;MT.done=new Set();MT.mist=0;MT.t0=Date.now();MT.end=0;MT.busy=false;
+  mtRender();
+}
+function fmtTime(ms){const s=Math.round(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0');}
+function mtRender(shake){
+  const el=$('#v-match');
+  if(MT.ids.length<2){el.innerHTML=`<div class="card center"><p><b>Je hebt minstens 2 verschillende uitdrukkingen nodig om te koppelen.</b></p><button class="btn primary" data-act="showall">Toon alle uitdrukkingen</button></div>`;return;}
+  const tile=(side,id)=>{
+    const done=MT.done.has(id);const sel=(side==='L'?MT.selL:MT.selR)===id;
+    const sh=shake&&shake[side]===id;
+    const txt=side==='L'?esc(RAW[id].p):escBr(RAW[id].e);
+    return `<button type="button" class="tile ${sel?'sel':''} ${done?'done':''} ${sh?'shake':''}" data-side="${side}" data-id="${id}" ${done?'disabled':''}>${done?'✓ ':''}${txt}</button>`;
+  };
+  const finished=MT.done.size===MT.ids.length;
+  el.innerHTML=`<div class="card"><h2>🔗 Koppelen</h2><p class="small">Tik op een uitdrukking en daarna op de betekenis die erbij hoort. <span class="muted">Fouten: ${MT.mist}</span></p>
+    <div class="mgrid"><div><div class="mcolh">Uitdrukking</div>${MT.L.map(id=>tile('L',id)).join('')}</div>
+    <div><div class="mcolh">Betekenis</div>${MT.R.map(id=>tile('R',id)).join('')}</div></div>
+    ${finished?`<div class="center"><p class="fb good">🎉 Klaar! Tijd: ${fmtTime(MT.end-MT.t0)} · Fouten: ${MT.mist}</p><button type="button" class="btn primary" data-act="mnew">Nieuwe ronde ➜</button></div>`
+      :`<button type="button" class="btn ghost sm" data-act="mnew">↻ Andere uitdrukkingen</button>`}</div>`;
+}
+function mtTap(side,id){
+  if(MT.busy||MT.done.has(id))return;
+  if(side==='L'){MT.selL=MT.selL===id?null:id;if(MT.selL!=null)autoPhrase(id);}
+  else{MT.selR=MT.selR===id?null:id;if(MT.selR!=null)autoMeaning(id);}
+  if(MT.selL!=null&&MT.selR!=null){
+    const a=MT.selL,b=MT.selR;
+    if(a===b){MT.done.add(a);up(a);save();MT.selL=MT.selR=null;if(MT.done.size===MT.ids.length)MT.end=Date.now();mtRender();renderFilters();}
+    else{MT.mist++;down(a);save();MT.busy=true;mtRender({L:a,R:b});
+      setTimeout(()=>{MT.selL=MT.selR=null;MT.busy=false;mtRender();renderFilters();},600);}
+  }else mtRender();
+}
+$('#v-match').addEventListener('click',e=>{
+  const t=e.target;
+  const tl=t.closest('[data-side]');if(tl){mtTap(tl.dataset.side,+tl.dataset.id);return;}
+  const a=t.closest('[data-act]');if(a&&a.dataset.act==='mnew')mtNew();
+});
+
+/* =====================================================================
+   GROEPEN
+   ===================================================================== */
+function groupsShow(){
+  const el=$('#v-groups');if(el.dataset.init)return;
+  el.innerHTML=`<div class="card"><h2>🧩 Groepen</h2>
+    <p>Deze groepen zijn <b>toegevoegd</b> (ze staan niet op je papier). Uitdrukkingen met (bijna) dezelfde betekenis staan bij elkaar. Leer een groep als één geheel: dan onthoud je meer tegelijk.</p>
+    <p class="small muted">Tik op een groep om hem open te maken.</p></div>
+    <div class="ggrid">${GROUPS.map((g,gi)=>`<details class="gcard"><summary><span class="gname">${g.em} ${esc(g.n)}</span><span class="gcount">${g.ids.length} ▾</span></summary>
+      <div class="gbody">${g.ids.map(id=>`<div class="gitem"><div class="gp"><span class="ink"><b>${esc(RAW[id].p)}</b></span><button type="button" class="speak sm" data-say="${id}" aria-label="Luister">🔊</button></div>${fixChip(RAW[id])}<div class="ge paper">${escBr(RAW[id].e)}</div></div>`).join('')}
+      <div class="row" style="margin-top:10px"><button type="button" class="btn sm" data-gcards="${gi}">🃏 Oefen met kaarten</button><button type="button" class="btn sm" data-gquiz="${gi}">🎯 Quiz</button></div></div></details>`).join('')}</div>`;
+  el.dataset.init='1';
+}
+$('#v-groups').addEventListener('click',e=>{
+  const c=e.target.closest('[data-gcards]');
+  if(c){const g=GROUPS[+c.dataset.gcards];setTemp('Groep: '+g.n,g.ids);go('cards');return;}
+  const q=e.target.closest('[data-gquiz]');
+  if(q){const g=GROUPS[+q.dataset.gquiz];setTemp('Groep: '+g.n,g.ids);QZ.st='setup';go('quiz');quizStart();}
+});
+
+/* =====================================================================
+   LIJST
+   ===================================================================== */
+const LS={q:''};
+function listShow(){
+  const el=$('#v-list');
+  if(!el.dataset.init){
+    el.innerHTML=`<div class="card"><h2>📋 Lijst</h2>
+      <input class="search" id="lsSearch" type="search" placeholder="Zoek een uitdrukking of een woord…" aria-label="Zoeken">
+      <div class="row" style="margin-top:10px"><button type="button" class="btn sm" id="lsCover"></button><button type="button" class="btn sm" data-act="lsopen">✨ Alle extra's open</button><button type="button" class="btn sm" data-act="lsclose">Alle extra's dicht</button></div>
+      <p class="small muted" style="margin-bottom:0">Met "Betekenis afdekken" zie je de betekenis pas als je erop tikt. Zeg eerst hardop wat het betekent!</p></div>
+      <div id="lsBody"></div>`;
+    el.dataset.init='1';
+    $('#lsSearch').addEventListener('input',e=>{LS.q=e.target.value;renderList();});
+  }
+  renderList();
+}
+function renderList(){
+  const cb=$('#lsCover');if(cb)cb.textContent=S.set.cover?'🙈 Betekenis afdekken: AAN':'👀 Betekenis afdekken: UIT';
+  const P=new Set(pool());const q=fold(LS.q.trim());
+  let h='';
+  BLOCKS.forEach((B,bi)=>{
+    const items=RAW.filter(it=>it.b===bi&&P.has(it.id)&&(!q||fold(it.p+' '+(it.c||'')+' '+it.e).includes(q)));
+    if(!items.length)return;
+    h+=`<h3 class="bhead">${esc(B.name)} <span>· ${items.length}</span></h3>`;
+    h+=items.map(it=>`<div class="li"><div class="litop"><span class="em" aria-hidden="true">${it.em}</span><span class="ink lp">${esc(it.p)}</span><button type="button" class="speak sm" data-say="${it.id}" aria-label="Luister">🔊</button>${dots(it.id)}</div>
+      ${fixChip(it)}<div class="paper lm ${S.set.cover?'covered':''}" title="${S.set.cover?'Tik om te zien':''}">${escBr(it.e)}</div>
+      <details class="lx"><summary>✨ Extra: beeld, herkomst, tips</summary>${extrasHTML(it,{noFix:true})}</details></div>`).join('');
+  });
+  $('#lsBody').innerHTML=h||(pool().length?'<p class="muted">Niets gevonden.</p>':emptyMsg());
+}
+$('#v-list').addEventListener('click',e=>{
+  const t=e.target;
+  if(t.closest('#lsCover')){S.set.cover=!S.set.cover;save();renderList();return;}
+  const cv=t.closest('.covered');if(cv){cv.classList.remove('covered');return;}
+  const a=t.closest('[data-act]');
+  if(a&&a.dataset.act==='lsopen')$$('#lsBody details').forEach(d=>d.open=true);
+  if(a&&a.dataset.act==='lsclose')$$('#lsBody details').forEach(d=>d.open=false);
+});
+
+/* =====================================================================
+   ALGEMEEN: tabbladen, knoppen, toetsen
+   ===================================================================== */
+const VIEWS={start:{show:startShow},cards:{show:cardsShow},quiz:{show:quizShow},cloze:{show:clozeShow},match:{show:matchShow},groups:{show:groupsShow},list:{show:listShow}};
+let TAB='start';
+function go(tab){
+  if(!VIEWS[tab])tab='start';
+  TAB=tab;
+  $$('#tabs [data-tab]').forEach(b=>{const on=b.dataset.tab===tab;b.classList.toggle('on',on);b.setAttribute('aria-selected',on?'true':'false');});
+  $$('.view').forEach(v=>{v.hidden=v.id!=='v-'+tab;});
+  renderFilters();
+  VIEWS[tab].show();
+  window.scrollTo({top:0});
+  try{history.replaceState(null,'','#'+tab);}catch(e){}
+}
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('[data-tab]');if(b)go(b.dataset.tab);});
+function updateTtsBtn(){
+  const b=$('#ttsBtn');b.setAttribute('aria-pressed',S.set.tts?'true':'false');
+  $('.i',b).textContent=S.set.tts?'🔊':'🔇';$('.t',b).textContent=S.set.tts?'Aan':'Uit';
+  b.title=S.set.tts?'Automatisch voorlezen staat aan (tik om uit te zetten)':'Automatisch voorlezen staat uit (tik om aan te zetten)';
+  const cbx=$('#setTts');if(cbx)cbx.checked=S.set.tts;
+}
+$('#ttsBtn').addEventListener('click',()=>{
+  S.set.tts=!S.set.tts;save();updateTtsBtn();
+  if(S.set.tts){toast('🔊 Voorlezen staat aan');TTS.speak('Voorlezen staat aan');}
+  else{toast('🔇 Voorlezen staat uit');try{speechSynthesis.cancel();}catch(e){}}
+});
+document.addEventListener('click',e=>{
+  const s=e.target.closest('[data-say]');if(s){speakItem(+s.dataset.say);return;}
+  const g=e.target.closest('[data-goto]');if(g){go(g.dataset.goto);return;}
+  const a=e.target.closest('[data-act]');if(!a)return;
+  const act=a.dataset.act;
+  if(act==='showall'){TF=null;S.blocks=[];S.hard=false;save();filterChanged();}
+  else if(act==='testvoice'){TTS.speak('Het regent pijpenstelen. Dat is een fluitje van een cent!');}
+  else if(act==='reset'){if(confirm('Weet je zeker dat je al je voortgang wilt wissen?')){S.box={};S.err={};save();toast('Je voortgang is gewist');startShow();}}
+});
+document.addEventListener('keydown',e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey)return;
+  const tag=(e.target.tagName||'').toLowerCase();
+  const typing=tag==='input'||tag==='textarea';
+  if((e.key===' '||e.key==='Enter')&&(tag==='button'||tag==='summary'))return;
+  if(TAB==='cards'&&!typing){
+    if((e.key===' '||e.key==='Enter')&&!FC.flipped){e.preventDefault();fcFlip();}
+    else if(FC.flipped&&['1','2','3'].includes(e.key)){fcGrade(+e.key-1);}
+    else if(e.key==='ArrowRight'){fcNext();}
+  }else if(TAB==='quiz'&&QZ.st==='run'&&!typing&&QZ.q){
+    if(['1','2','3','4'].includes(e.key)&&QZ.q.chosen==null)qzAnswer(+e.key-1);
+    else if(e.key==='Enter'&&QZ.q.chosen!=null){e.preventDefault();qzNext();}
+  }else if(TAB==='cloze'){
+    if(typing&&e.target.id==='czIn'){if(e.key==='Enter'){e.preventDefault();czAnswer(e.target.value);}}
+    else if(!typing){
+      if(!CZ.ans&&S.set.czMode==='choice'&&['1','2','3','4'].includes(e.key))czAnswer(CZ.opts[+e.key-1]);
+      else if(CZ.ans&&e.key==='Enter'){e.preventDefault();czNext();}
+    }
+  }
+});
+
+/* ---------- starten ---------- */
+$('#subline').textContent=RAW.length+' uitdrukkingen';
+updateTtsBtn();
+TTS.init();
+go((location.hash||'').slice(1)||'start');
+</script>
+</body>
+</html>
