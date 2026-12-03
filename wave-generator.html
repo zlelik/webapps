@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wave generator</title>
+<style>
+  :root {
+    --bg: #f4f5f7; --card: #ffffff; --ink: #1c1f24; --muted: #5d646e; --line: #d8dce2;
+    --accent: #0a66c2; --stop: #c0392b; --err: #b3261e; --warn: #8a5a00;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: var(--ink); background: var(--bg); }
+  main { max-width: 760px; margin: 0 auto; padding: 16px; }
+  h1 { font-size: 1.4rem; margin: 4px 0 12px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 14px; margin-bottom: 12px; }
+  label { display: block; font-weight: 600; margin-bottom: 6px; }
+  .hint { color: var(--muted); font-size: 0.88rem; margin-top: 6px; }
+  textarea { width: 100%; min-height: 130px; padding: 8px; border: 1px solid var(--line); border-radius: 8px; resize: vertical;
+             font: 15px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  select, input[type=number] { width: 100%; font-size: 16px; padding: 8px; border: 1px solid var(--line); border-radius: 8px; background: #fff; }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 540px) { .row { grid-template-columns: 1fr; } }
+  input[type=range] { width: 100%; }
+  #start { width: 100%; font-size: 1.25rem; font-weight: 700; padding: 14px; border: 0; border-radius: 12px;
+           background: var(--accent); color: #fff; cursor: pointer; }
+  #start.playing { background: var(--stop); }
+  canvas { width: 100%; height: 170px; display: block; background: #fbfcfd; border: 1px solid var(--line); border-radius: 8px; }
+  #info { white-space: pre-wrap; font-size: 0.92rem; }
+  .err { color: var(--err); }
+  .warn { color: var(--warn); }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Wave generator</h1>
+
+  <div class="card">
+    <label for="freqs">Frequencies in Hz, one per line</label>
+    <textarea id="freqs" spellcheck="false" autocomplete="off">100</textarea>
+    <div class="hint">Decimals are allowed (<code>45.654334</code> or <code>45,654334</code>), also <code>1e6</code>. All waves are added together. Each wave gets amplitude 1/N (N = number of lines), so the sum never goes above full scale. A changed list is used when you leave the text box.</div>
+  </div>
+
+  <div class="card">
+    <div class="row">
+      <div>
+        <label for="shape">Wave shape</label>
+        <select id="shape">
+          <option value="sine">Sine</option>
+          <option value="saw">Saw (sawtooth)</option>
+          <option value="triangle">Triangle</option>
+          <option value="rect">Rectangular</option>
+          <option value="click">Clicks</option>
+        </select>
+      </div>
+      <div id="dutyBox" hidden>
+        <label for="duty">Positive part (% of period)</label>
+        <input id="duty" type="number" value="50.0" min="0" max="100" step="0.01" inputmode="decimal">
+      </div>
+      <div id="widthBox" hidden>
+        <label for="width">Click width (% of period)</label>
+        <input id="width" type="number" value="0.01" min="0" max="100" step="0.0001" inputmode="decimal">
+      </div>
+    </div>
+    <div class="hint" id="shapeHint"></div>
+    <label for="vol" style="margin-top:12px">Volume: <span id="volVal">100</span> %</label>
+    <input id="vol" type="range" min="0" max="100" step="1" value="100">
+  </div>
+
+  <button id="start" type="button">Start</button>
+
+  <div class="card" style="margin-top:12px">
+    <canvas id="scope" width="1200" height="340" aria-label="Output signal"></canvas>
+    <div class="hint" id="scopeHint">The signal this page sends to the sound card (shown while playing).</div>
+  </div>
+
+  <div class="card" id="info"></div>
+
+  <div class="hint">This page does no filtering. It computes every sample directly from the wave formula. Only two scale factors are applied: 1/N and the volume. After this page, the phone or computer, Bluetooth and the speaker can still change the signal. Frequencies above half the sample rate cannot exist in the output; the page still computes them, and they come out as a lower "alias" frequency (shown in the box above).</div>
+</main>
+
+<script>
+// ---------------------------------------------------------------- generator (shared by AudioWorklet and fallback)
+const GEN_SRC = `
+class Gen {
+  constructor(sr) {
+    this.sr = sr;
+    this.inc = new Float64Array(0);   // phase step per sample, in periods
+    this.ph = new Float64Array(0);    // current phase, in [0, 1)
+    this.first = new Uint8Array(0);   // 1 = a new period starts at the next sample
+    this.shape = "sine"; this.duty = 0.5; this.width = 0.0001; this.gain = 1; this.scale = 1;
+  }
+  set(p) {
+    if (p.freqs) {
+      const n = p.freqs.length;
+      this.inc = new Float64Array(n);
+      for (let k = 0; k < n; k++) this.inc[k] = p.freqs[k] / this.sr;
+      this.ph = new Float64Array(n);
+      this.first = new Uint8Array(n).fill(1);
+      this.scale = n > 0 ? 1 / n : 0;
+    }
+    if (p.shape !== undefined) this.shape = p.shape;
+    if (p.duty !== undefined) this.duty = p.duty;
+    if (p.width !== undefined) this.width = p.width;
+    if (p.gain !== undefined) this.gain = p.gain;
+  }
+  fill(out) {
+    const n = out.length, N = this.inc.length;
+    const inc = this.inc, ph = this.ph, first = this.first;
+    const shape = this.shape, duty = this.duty, width = this.width;
+    const TWO_PI = 2 * Math.PI;
+    out.fill(0);
+    for (let k = 0; k < N; k++) {
+      let p = ph[k];
+      const d = inc[k];
+      let start = first[k] === 1;   // true at the first sample of a new period
+      let q, fl;
+      if (shape === "sine") {
+        for (let i = 0; i < n; i++) {
+          out[i] += Math.sin(TWO_PI * p);
+          q = p + d; fl = Math.floor(q); start = fl !== 0; p = q - fl;
+        }
+      } else if (shape === "saw") {
+        for (let i = 0; i < n; i++) {
+          out[i] += 2 * p - 1;
+          q = p + d; fl = Math.floor(q); start = fl !== 0; p = q - fl;
+        }
+      } else if (shape === "triangle") {
+        for (let i = 0; i < n; i++) {
+          out[i] += p < 0.5 ? 4 * p - 1 : 3 - 4 * p;
+          q = p + d; fl = Math.floor(q); start = fl !== 0; p = q - fl;
+        }
+      } else if (shape === "rect") {
+        // +1 during the positive part, -1 during the rest; the positive part is at least 1 sample long
+        for (let i = 0; i < n; i++) {
+          out[i] += (duty > 0 && (start || p < duty)) ? 1 : -1;
+          q = p + d; fl = Math.floor(q); start = fl !== 0; p = q - fl;
+        }
+      } else {
+        // clicks: +1 during the click, 0 elsewhere; the click is at least 1 sample long
+        for (let i = 0; i < n; i++) {
+          out[i] += (width > 0 && (start || p < width)) ? 1 : 0;
+          q = p + d; fl = Math.floor(q); start = fl !== 0; p = q - fl;
+        }
+      }
+      ph[k] = p;
+      first[k] = start ? 1 : 0;
+    }
+    const g = this.gain * this.scale;
+    for (let i = 0; i < n; i++) out[i] *= g;
+  }
+}
+`;
+
+const WORKLET_SRC = GEN_SRC + `
+class WaveGenProcessor extends AudioWorkletProcessor {
+  constructor() {
+    super();
+    this.gen = new Gen(sampleRate);
+    this.port.onmessage = (e) => this.gen.set(e.data);
+  }
+  process(inputs, outputs) {
+    const out = outputs[0];
+    if (!out || !out[0]) return true;
+    this.gen.fill(out[0]);
+    for (let c = 1; c < out.length; c++) out[c].set(out[0]);
+    return true;
+  }
+}
+registerProcessor("wave-gen", WaveGenProcessor);
+`;
+
+// ---------------------------------------------------------------- page
+const $ = (id) => document.getElementById(id);
+const btn = $("start"), freqsEl = $("freqs"), shapeEl = $("shape"), dutyEl = $("duty"), widthEl = $("width");
+const volEl = $("vol"), info = $("info"), canvas = $("scope"), g2d = canvas.getContext("2d");
+
+let ctx = null, node = null, analyser = null, gen = null, workletReady = false, playing = false;
+let engine = "", wakeLock = null, lastParams = null, scopeBuf = null;
+
+const NUM_RE = /^[+-]?(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?$/;
+
+function parseFreqs() {
+  const lines = freqsEl.value.split(/\r?\n/);
+  const freqs = [], bad = [];
+  lines.forEach((raw, i) => {
+    let s = raw.trim();
+    if (s === "") return;
+    if (s.indexOf(",") >= 0 && s.indexOf(".") < 0) s = s.replace(",", ".");
+    const v = Number(s);
+    if (!NUM_RE.test(s) || !isFinite(v)) bad.push("line " + (i + 1) + ": \"" + raw.trim() + "\"");
+    else freqs.push(v);
+  });
+  return { freqs, bad };
+}
+
+function numberFrom(el, fallback) {
+  const v = Number(String(el.value).replace(",", "."));
+  return isFinite(v) ? v : fallback;
+}
+
+function readParams(withFreqs) {
+  const p = {
+    shape: shapeEl.value,
+    duty: Math.min(100, Math.max(0, numberFrom(dutyEl, 50))) / 100,
+    width: Math.min(100, Math.max(0, numberFrom(widthEl, 0.01))) / 100,
+    gain: Number(volEl.value) / 100,
+  };
+  if (withFreqs) {
+    const r = parseFreqs();
+    if (r.bad.length || r.freqs.length === 0) return { error: r.bad.length ? "Not a number: " + r.bad.join(", ") : "Type at least one frequency." };
+    p.freqs = r.freqs;
+  }
+  return p;
+}
+
+function updateShapeUI() {
+  const s = shapeEl.value;
+  $("dutyBox").hidden = s !== "rect";
+  $("widthBox").hidden = s !== "click";
+  const hints = {
+    sine: "Sine wave.",
+    saw: "Rises from -1 to +1 during each period, then jumps back.",
+    triangle: "Rises from -1 to +1 in the first half of the period, falls back in the second half.",
+    rect: "+1 during the positive part, -1 during the rest. Example: 20 % gives  ‾|____‾|____ . The positive part is at least 1 sample long.",
+    click: "+1 during the click, 0 everywhere else. The click starts at the beginning of each period and is at least 1 sample long.",
+  };
+  $("shapeHint").textContent = hints[s];
+}
+
+function fmt(x, d) { return Number(x.toFixed(d)).toString(); }
+
+function updateInfo() {
+  const r = parseFreqs();
+  const out = [];
+  const sr = ctx ? ctx.sampleRate : null;
+  if (r.bad.length) out.push("<span class=\"err\">Not a number: " + r.bad.join(", ") + "</span>");
+  const N = r.freqs.length;
+  out.push("Waves: " + N + (N ? "   amplitude of each: 1/" + N + " = " + fmt(1 / N, 6) : ""));
+  if (sr) {
+    out.push("Sample rate: " + sr + " Hz.   Highest frequency the sound card can output: " + sr / 2 + " Hz.   Engine: " + engine + ".");
+    const alias = r.freqs.filter((f) => Math.abs(f) > sr / 2).slice(0, 20)
+      .map((f) => f + " Hz comes out as " + fmt(Math.abs(f - sr * Math.round(f / sr)), 6) + " Hz");
+    if (alias.length) out.push("<span class=\"warn\">Above half the sample rate (alias):\n  " + alias.join("\n  ") + "</span>");
+    if (shapeEl.value === "click") {
+      const w = numberFrom(widthEl, 0.01) / 100;
+      const lst = r.freqs.slice(0, 10).map((f) => {
+        const samples = f !== 0 ? w * sr / Math.abs(f) : Infinity;
+        return f + " Hz: click width " + (isFinite(samples) ? fmt(samples, 4) : "-") + " samples" + (samples < 1 ? " (sent as 1 sample)" : "");
+      });
+      out.push("Clicks:\n  " + lst.join("\n  "));
+    }
+  } else {
+    out.push("Sample rate: known after Start.");
+  }
+  if (r.freqs.some((f) => Math.abs(f) < 20)) out.push("<span class=\"warn\">Below 20 Hz: the page sends it, but many sound cards, Bluetooth speakers and amplifiers remove it.</span>");
+  if (N > 200) out.push("<span class=\"warn\">Many waves: a slow phone may not keep up (crackling).</span>");
+  info.innerHTML = out.join("\n");
+}
+
+function send(p) {
+  if (!playing) return;
+  if (node && node.port) node.port.postMessage(p);
+  else if (gen) gen.set(p);
+}
+
+async function requestWake() { try { if ("wakeLock" in navigator) wakeLock = await navigator.wakeLock.request("screen"); } catch (e) {} }
+function releaseWake() { try { if (wakeLock) wakeLock.release(); } catch (e) {} wakeLock = null; }
+
+async function start() {
+  const p = readParams(true);
+  if (p.error) { updateInfo(); info.innerHTML = "<span class=\"err\">" + p.error + "</span>\n" + info.innerHTML; return; }
+  if (!ctx) {
+    try { if (navigator.audioSession) navigator.audioSession.type = "playback"; } catch (e) {}
+    const AC = window.AudioContext || window.webkitAudioContext;
+    ctx = new AC();
+  }
+  await ctx.resume();
+  analyser = ctx.createAnalyser();
+  analyser.fftSize = 32768;
+  scopeBuf = new Float32Array(analyser.fftSize);
+  node = null; gen = null;
+  if (ctx.audioWorklet && window.AudioWorkletNode) {
+    try {
+      if (!workletReady) {
+        // a blob: URL works on web pages; a data: URL also works when the file is opened locally (file://)
+        const urls = [
+          URL.createObjectURL(new Blob([WORKLET_SRC], { type: "application/javascript" })),
+          "data:application/javascript;charset=utf-8," + encodeURIComponent(WORKLET_SRC),
+        ];
+        for (const url of urls) {
+          try { await ctx.audioWorklet.addModule(url); workletReady = true; break; } catch (e) {}
+        }
+        if (!workletReady) throw new Error("worklet not available");
+      }
+      node = new AudioWorkletNode(ctx, "wave-gen", { numberOfInputs: 0, numberOfOutputs: 1, outputChannelCount: [2] });
+      node.port.postMessage(p);
+      engine = "AudioWorklet";
+    } catch (e) { node = null; }
+  }
+  if (!node) {
+    const G = new Function(GEN_SRC + "; return Gen;")();
+    gen = new G(ctx.sampleRate);
+    gen.set(p);
+    node = ctx.createScriptProcessor(4096, 1, 2);
+    node.onaudioprocess = (ev) => {
+      const b = ev.outputBuffer, ch0 = b.getChannelData(0);
+      if (gen) gen.fill(ch0); else ch0.fill(0);
+      for (let c = 1; c < b.numberOfChannels; c++) b.getChannelData(c).set(ch0);
+    };
+    engine = "ScriptProcessor (fallback)";
+  }
+  node.connect(analyser);
+  analyser.connect(ctx.destination);
+  playing = true;
+  lastParams = p;
+  btn.textContent = "Stop";
+  btn.classList.add("playing");
+  requestWake();
+  updateInfo();
+  requestAnimationFrame(draw);
+}
+
+function stop() {
+  playing = false;
+  if (node) {
+    try { node.disconnect(); } catch (e) {}
+    if (node.port) { try { node.port.close(); } catch (e) {} }
+    node.onaudioprocess = null;
+  }
+  if (analyser) { try { analyser.disconnect(); } catch (e) {} }
+  node = null; analyser = null; gen = null;
+  if (ctx) ctx.suspend();
+  btn.textContent = "Start";
+  btn.classList.remove("playing");
+  releaseWake();
+}
+
+function draw() {
+  const W = canvas.width, H = canvas.height;
+  g2d.fillStyle = "#fbfcfd"; g2d.fillRect(0, 0, W, H);
+  const y = (v) => H / 2 - v * (H / 2 - 12);
+  g2d.strokeStyle = "#e3e6ea"; g2d.lineWidth = 1;
+  [1, 0, -1].forEach((v) => { g2d.beginPath(); g2d.moveTo(0, y(v)); g2d.lineTo(W, y(v)); g2d.stroke(); });
+  if (!playing || !analyser) return;
+  analyser.getFloatTimeDomainData(scopeBuf);
+  const L = scopeBuf.length;
+  g2d.strokeStyle = "#0a66c2"; g2d.lineWidth = 2;
+  g2d.beginPath();
+  for (let x = 0; x < W; x++) {
+    const i0 = Math.floor(x * L / W), i1 = Math.max(i0 + 1, Math.floor((x + 1) * L / W));
+    let mn = Infinity, mx = -Infinity;
+    for (let i = i0; i < i1; i++) { const v = scopeBuf[i]; if (v < mn) mn = v; if (v > mx) mx = v; }
+    g2d.moveTo(x + 0.5, y(mx)); g2d.lineTo(x + 0.5, y(mn) + 0.5);
+  }
+  g2d.stroke();
+  $("scopeHint").textContent = "The signal this page sends to the sound card: last " + fmt(L / ctx.sampleRate, 3) + " s. Lines at +1, 0 and -1 (full scale).";
+  requestAnimationFrame(draw);
+}
+
+// ---------------------------------------------------------------- events
+btn.addEventListener("click", () => { if (playing) stop(); else start(); });
+shapeEl.addEventListener("change", () => { updateShapeUI(); send(readParams(false)); updateInfo(); });
+[dutyEl, widthEl].forEach((el) => el.addEventListener("input", () => { send(readParams(false)); updateInfo(); }));
+volEl.addEventListener("input", () => { $("volVal").textContent = volEl.value; send(readParams(false)); });
+freqsEl.addEventListener("input", updateInfo);
+freqsEl.addEventListener("change", () => {
+  const p = readParams(true);
+  if (!p.error) send(p);
+  updateInfo();
+});
+document.addEventListener("visibilitychange", () => { if (playing && document.visibilityState === "visible") requestWake(); });
+
+updateShapeUI();
+updateInfo();
+draw();
+</script>
+</body>
+</html>
