@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Surface modes of a liquid in a round cup</title>
+<style>
+  #start { width: 80vw; height: 10vh; }
+  canvas { width: 80vw; max-width: 400px; height: auto; }
+</style>
+</head>
+<body>
+<h1>Surface modes of a liquid in a round cup</h1>
+<p>Faraday excitation: the speaker shakes the cup vertically at the mode frequency f<sub>d</sub>. The liquid surface then oscillates in mode (p, l) at f<sub>d</sub>/2.</p>
+
+<p>
+  <label for="diam">Inner diameter of the cup, D (cm):</label><br>
+  <input id="diam" type="number" min="0.5" max="20" step="0.1" value="2.0">
+</p>
+
+<p>
+  <label for="life">Mode lifetime (ms):</label><br>
+  <input id="life" type="number" min="100" max="600000" step="100" value="500">
+</p>
+
+<p>
+  Mode frequency range (Hz):<br>
+  <label for="fmin">from</label> <input id="fmin" type="number" min="1" max="20000" step="1" value="50">
+  <label for="fmax">to</label> <input id="fmax" type="number" min="1" max="20000" step="1" value="400">
+</p>
+
+<p>
+  <label for="sep">Minimum separation from the nearest other mode, &Delta; (%):</label><br>
+  <input id="sep" type="number" min="0" max="50" step="0.1" value="1.0"><br>
+  <small>0 lists all modes in the frequency range.</small>
+</p>
+
+<p id="summary"></p>
+
+<p>
+  <label for="modes">Modes (p, l), mode frequency f<sub>d</sub> and separation &Delta;:</label><br>
+  <select id="modes" multiple size="14"></select><br>
+  <button id="selAll" type="button">Select all</button>
+  <button id="selNone" type="button">Clear selection</button>
+  <span id="selCount"></span><br>
+  <small>On a PC, hold Ctrl and click to select several modes (Shift + click selects a range).</small>
+</p>
+
+<p>
+  <label for="wave">Waveform:</label>
+  <select id="wave">
+    <option value="sine" selected>Sine</option>
+    <option value="square">Square</option>
+  </select>
+</p>
+
+<p>
+  <label for="amp">Output amplitude: <span id="ampVal">100</span> %</label><br>
+  <input id="amp" type="range" min="0" max="100" step="1" value="100">
+</p>
+
+<p><button id="start" type="button">Start</button></p>
+<p id="status">Stopped.</p>
+
+<h2>Preview of the surface pattern</h2>
+<p id="pvInfo">Select one or more modes to see the preview.</p>
+<p><progress id="pvProg" max="1" value="0"></progress></p>
+<p><canvas id="pvMotion" width="400" height="400"></canvas></p>
+<p><small>
+  Amplitude of the up-down motion of the surface. Bright: large motion. Dark lines: nodal lines, where the surface does not move. Grey circle: cup wall.<br>
+  The preview changes the mode after each mode lifetime, in step with the sound. In a real round cup the orientation of the pattern is random, and a real pattern needs about 0.5 to 2 s to grow.
+</small></p>
+
+<h2>Notes</h2>
+<ul>
+  <li>The mode frequency f<sub>d</sub> is the frequency that this page generates. The surface responds at f<sub>d</sub>/2 (Faraday instability, subharmonic response).</li>
+  <li>Mode numbering (p, l) as for the Laguerre-Gauss laser modes TEM<sub>pl</sub>: p is the number of nodal circles (dark rings) inside the cup, l is the number of nodal diameters (dark lines through the centre). There are 2l bright regions around the centre. A short-exposure photo, or a stroboscope at f<sub>d</sub>/2, shows l crests around the centre. There is no mode (0, 0): the whole surface cannot move up and down together, because the volume of the liquid is constant.</li>
+  <li>Surface shape: &eta; &prop; J<sub>l</sub>(k r) cos(l &theta;) cos(&pi; f<sub>d</sub> t). The wall condition gives k R = j&prime;<sub>l,s</sub>, the s-th zero of the derivative J&prime;<sub>l</sub> of the Bessel function J<sub>l</sub>, with s = p + 1 for l &ge; 1 and s = p for l = 0 (the zero at 0 is not counted).</li>
+  <li>Model: f<sub>d</sub> = (1/&pi;)&middot;&radic;(g k + &sigma; k<sup>3</sup>/&rho;), k = j&prime;<sub>l,s</sub>/R, with water at 20 &deg;C (&sigma; = 0.072 N/m, &rho; = 998 kg/m<sup>3</sup>), liquid depth above about 1 cm, and a free contact line at the wall. Real frequencies can differ from the model by a few percent (meniscus, contact line, exact diameter). If a mode does not appear, try 1 to 3 % higher or lower.</li>
+  <li>&Delta; is the frequency separation to the nearest other mode. A mode with a larger &Delta; is easier to excite without its neighbours.</li>
+  <li>A pattern needs about 0.5 to 2 s to grow. With a shorter mode lifetime, a clear pattern may not form.</li>
+  <li>The selected modes are played in the order of the list (increasing f<sub>d</sub>), then the cycle repeats. Each change of frequency happens exactly at the set time and keeps the phase continuous (no click). Changes of the selection, mode lifetime, waveform or amplitude apply at once.</li>
+  <li>A square wave also contains 3 f<sub>d</sub>, 5 f<sub>d</sub>, &hellip;, which can excite other modes.</li>
+  <li>On a phone, keep this page on the screen while the sound runs. The page asks the browser to keep the screen on.</li>
+</ul>
+
+<script>
+"use strict";
+
+// ---------------- Physical model ----------------
+const G = 9.81;       // gravitational acceleration, m/s^2
+const SIGMA = 0.072;  // surface tension of water at 20 degC, N/m
+const RHO = 998;      // density of water, kg/m^3
+
+// MODES-BEGIN
+// Bessel functions J_0 ... J_(M+1) at x > 0 (Miller's downward recurrence, normalised with J_0 + 2 sum J_2k = 1).
+function besselJ(x, M) {
+  const top = Math.max(M + 1, Math.ceil(x));
+  let N = top + 20 + Math.ceil(Math.sqrt(40 * top));
+  if (N % 2 === 1) N += 1;
+  const J = new Float64Array(M + 2);
+  let jNext = 0;      // J_(k+1)
+  let jCur = 1e-30;   // J_k, starting at k = N
+  let norm = 2 * jCur;
+  if (N <= M + 1) J[N] = jCur;
+  for (let k = N; k >= 1; k--) {
+    const jPrev = (2 * k / x) * jCur - jNext;   // J_(k-1)
+    jNext = jCur;
+    jCur = jPrev;
+    if (Math.abs(jCur) > 1e200) {               // rescale to avoid overflow
+      jCur *= 1e-200; jNext *= 1e-200; norm *= 1e-200;
+      for (let i = 0; i < J.length; i++) J[i] *= 1e-200;
+    }
+    const order = k - 1;
+    if (order <= M + 1) J[order] = jCur;
+    if (order === 0) norm += jCur;
+    else if (order % 2 === 0) norm += 2 * jCur;
+  }
+  for (let i = 0; i < J.length; i++) J[i] /= norm;
+  return J;
+}
+
+// Derivative J'_m from the array returned by besselJ.
+function dBesselJ(m, J) {
+  return m === 0 ? -J[1] : 0.5 * (J[m - 1] - J[m + 1]);
+}
+
+// Zero of J'_m inside [a, b] (sign change), Newton steps kept inside the bracket.
+function refineZero(m, a, b, fa, fb) {
+  let x = a + (b - a) * fa / (fa - fb);
+  for (let it = 0; it < 50; it++) {
+    const J = besselJ(x, m + 1);
+    const f = dBesselJ(m, J);
+    if (f === 0) return x;
+    if ((f > 0) === (fa > 0)) { a = x; fa = f; } else { b = x; fb = f; }
+    const fp = -f / x - (1 - (m * m) / (x * x)) * J[m];   // J''_m from the Bessel equation
+    let xn = x - f / fp;
+    if (!(xn > a && xn < b)) xn = 0.5 * (a + b);
+    if (Math.abs(xn - x) <= 1e-13 * x) return xn;
+    x = xn;
+    if (b - a <= 1e-13 * x) return x;
+  }
+  return x;
+}
+
+// All zeros j'_(m,n) <= xMax of J'_m (m >= 0, n >= 1; the zero at x = 0 is not counted).
+function neumannZeros(xMax) {
+  const STEP = 0.1;   // zeros of J'_m for one m are always more than 1.7 apart
+  const mMax = Math.floor(xMax) + 1;
+  const prev = new Float64Array(mMax + 1);
+  const active = new Uint8Array(mMax + 1);
+  const count = new Int32Array(mMax + 1);
+  const out = [];
+  for (let i = 0; ; i++) {
+    const x = 0.5 + i * STEP;
+    if (x > xMax + STEP) break;
+    const mTop = Math.min(mMax, Math.floor(x));   // the first zero of J'_m is above m
+    const J = besselJ(x, mTop + 1);
+    for (let m = 0; m <= mTop; m++) {
+      const d = dBesselJ(m, J);
+      if (active[m] && d !== 0 && (d > 0) !== (prev[m] > 0)) {
+        const r = refineZero(m, x - STEP, x, prev[m], d);
+        count[m]++;
+        if (r <= xMax) out.push({ m: m, n: count[m], x: r });
+      }
+      if (d !== 0) { prev[m] = d; active[m] = 1; }
+    }
+  }
+  return out;
+}
+
+// Wavenumber (1/m) of a capillary-gravity wave with frequency fs (Hz) on deep liquid.
+function wavenumber(fs) {
+  const w2 = Math.pow(2 * Math.PI * fs, 2);
+  let k = Math.cbrt(w2 * RHO / SIGMA);
+  for (let i = 0; i < 100; i++) {
+    const F = G * k + (SIGMA / RHO) * k * k * k - w2;
+    const dF = G + 3 * (SIGMA / RHO) * k * k;
+    const dk = F / dF;
+    k -= dk;
+    if (Math.abs(dk) < 1e-13 * k) break;
+  }
+  return k;
+}
+
+// Mode frequency f_d = 2 f_surface (Hz) for wavenumber k.
+function modeFrequency(k) {
+  return Math.sqrt(G * k + (SIGMA / RHO) * k * k * k) / Math.PI;
+}
+
+// Modes of a round cup (diameter in cm) with fMin <= f_d <= fMax, sorted by f_d, with separation sep.
+function computeModes(diameterCm, fMin, fMax) {
+  const R = diameterCm / 200;
+  const xMax = wavenumber(1.1 * fMax / 2) * R;
+  if (xMax > 420) return null;   // too many modes
+  const all = neumannZeros(xMax).map(z => {
+    const k = z.x / R;
+    // laser-style numbering: l = nodal diameters, p = nodal circles inside the cup
+    return { l: z.m, p: z.m === 0 ? z.n : z.n - 1, x: z.x, k: k, fd: modeFrequency(k) };
+  });
+  all.sort((a, b) => a.fd - b.fd);
+  for (let i = 0; i < all.length; i++) {
+    const lo = i > 0 ? all[i].fd - all[i - 1].fd : Infinity;
+    const hi = i < all.length - 1 ? all[i + 1].fd - all[i].fd : Infinity;
+    all[i].sep = Math.min(lo, hi) / all[i].fd;
+  }
+  return all.filter(md => md.fd >= fMin && md.fd <= fMax);
+}
+// MODES-END
+
+// ---------------- User interface ----------------
+const $ = (id) => document.getElementById(id);
+const diamEl = $("diam"), lifeEl = $("life"), fminEl = $("fmin"), fmaxEl = $("fmax"), sepEl = $("sep");
+const listEl = $("modes"), waveEl = $("wave"), ampEl = $("amp"), btn = $("start");
+const summaryEl = $("summary"), statusEl = $("status"), selCountEl = $("selCount");
+const MAX_LIST = 3000;
+let modesByKey = new Map();
+
+function num(el) {
+  const v = Number(String(el.value).trim().replace(",", "."));
+  return Number.isFinite(v) ? v : NaN;
+}
+
+function fmtSep(s) {
+  return Number.isFinite(s) ? (100 * s).toFixed(1) + " %" : "> 10 %";
+}
+
+function updateSelCount() {
+  const n = listEl.selectedOptions.length;
+  selCountEl.textContent = n === 1 ? "1 mode selected" : n + " modes selected";
+}
+
+function refreshList() {
+  const D = num(diamEl), fMin = num(fminEl), fMax = num(fmaxEl), sepPct = num(sepEl);
+  if (!(D > 0)) { summaryEl.textContent = "Enter a diameter above 0."; return; }
+  if (!(fMin > 0) || !(fMax > fMin)) { summaryEl.textContent = "Enter a frequency range with 0 < lower limit < upper limit."; return; }
+  if (!(sepPct >= 0)) { summaryEl.textContent = "Enter a minimum separation of 0 % or more."; return; }
+  const modes = computeModes(D, fMin, fMax);
+  if (modes === null) {
+    summaryEl.textContent = "Too many modes for this diameter and frequency range. Reduce the diameter or the upper frequency.";
+    return;
+  }
+  const keep = new Set(Array.from(listEl.selectedOptions).map(o => o.value));
+  const shown = modes.filter(md => 100 * md.sep >= sepPct - 1e-9 || keep.has(md.p + "," + md.l));
+  modesByKey = new Map();
+  listEl.textContent = "";
+  const frag = document.createDocumentFragment();
+  for (const md of shown.slice(0, MAX_LIST)) {
+    md.fdPlay = Math.round(md.fd * 100) / 100;
+    const key = md.p + "," + md.l;
+    modesByKey.set(key, md);
+    const o = document.createElement("option");
+    o.value = key;
+    o.textContent = "(" + md.p + ", " + md.l + ") " + md.fdPlay.toFixed(2) + " Hz Δ " + fmtSep(md.sep);
+    if (keep.has(key)) o.selected = true;
+    frag.appendChild(o);
+  }
+  listEl.appendChild(frag);
+  let text = "D = " + D.toFixed(2) + " cm: " + modes.length + " modes with a mode frequency from " + fMin + " to " + fMax + " Hz. ";
+  text += shown.length + " of them have Δ ≥ " + sepPct + " % (or are selected) and are listed.";
+  if (shown.length > MAX_LIST) text += " The list shows only the first " + MAX_LIST + ".";
+  if (shown.length === 0) text += " Reduce the minimum separation to see more modes.";
+  summaryEl.textContent = text;
+  updateSelCount();
+  selectionChanged();
+}
+
+let refreshTimer = null;
+function refreshSoon() {
+  clearTimeout(refreshTimer);
+  refreshTimer = setTimeout(refreshList, 250);
+}
+
+// ---------------- Sound generation ----------------
+const LOOKAHEAD_S = 30;     // frequency changes are scheduled up to 30 s ahead
+const MAX_EVENTS = 3000;    // but not more than 3000 changes ahead
+let ctx = null;
+let run = null;             // { osc, gain, seq, lifetime, t0, next, timer }
+let wakeLock = null;
+
+function selectedSequence() {
+  return Array.from(listEl.selectedOptions).map(o => modesByKey.get(o.value)).filter(Boolean);
+}
+
+function readLifetime() {
+  const ms = num(lifeEl);
+  return ms >= 10 ? ms / 1000 : NaN;
+}
+
+function amplitude() {
+  return Math.min(1, Math.max(0, num(ampEl) / 100));
+}
+
+function schedule() {
+  if (!run) return;
+  const now = ctx.currentTime;
+  const current = Math.floor((now - run.t0) / run.lifetime);
+  if (current >= run.next) {   // the timer was delayed: continue with the step that should play now
+    run.next = current;
+    run.osc.frequency.setValueAtTime(run.seq[run.next % run.seq.length].fdPlay, now);
+    run.next++;
+  }
+  const horizon = now + Math.min(LOOKAHEAD_S, MAX_EVENTS * run.lifetime);
+  while (run.t0 + run.next * run.lifetime < horizon) {
+    const t = run.t0 + run.next * run.lifetime;
+    run.osc.frequency.setValueAtTime(run.seq[run.next % run.seq.length].fdPlay, t);
+    run.next++;
+  }
+}
+
+function showRunStatus() {
+  if (!run) return;
+  statusEl.textContent = "Generating: " + run.seq.length + (run.seq.length === 1 ? " mode" : " modes") +
+    ", mode lifetime " + (1000 * run.lifetime).toFixed(0) + " ms, cycle " + (run.seq.length * run.lifetime).toFixed(2) + " s.";
+}
+
+function restartSequence() {
+  if (!run) return;
+  const seq = selectedSequence();
+  const lifetime = readLifetime();
+  if (seq.length === 0) { stop("Stopped: no mode is selected."); return; }
+  if (!(lifetime > 0)) return;
+  const now = ctx.currentTime;
+  run.osc.frequency.cancelScheduledValues(now);
+  run.seq = seq;
+  run.lifetime = lifetime;
+  run.t0 = now + 0.02;
+  run.next = 0;
+  schedule();
+  showRunStatus();
+}
+
+async function keepScreenOn() {
+  try {
+    if ("wakeLock" in navigator && !wakeLock) {
+      wakeLock = await navigator.wakeLock.request("screen");
+      wakeLock.addEventListener("release", () => { wakeLock = null; });
+    }
+  } catch (e) { /* not allowed here; the screen may turn off */ }
+}
+
+function releaseScreen() {
+  if (wakeLock) { wakeLock.release().catch(() => {}); wakeLock = null; }
+}
+
+function start() {
+  const seq = selectedSequence();
+  const lifetime = readLifetime();
+  if (seq.length === 0) { statusEl.textContent = "Select at least one mode."; return; }
+  if (!(lifetime > 0)) { statusEl.textContent = "Enter a mode lifetime of at least 10 ms."; return; }
+  if (!ctx) {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) { statusEl.textContent = "This browser has no Web Audio API."; return; }
+    ctx = new AC();
+    ctx.addEventListener("statechange", () => {
+      if (run && ctx.state !== "running") statusEl.textContent = "The browser paused the audio output. It continues when this page is on the screen again.";
+      else showRunStatus();
+    });
+  }
+  if (ctx.state !== "running") ctx.resume().catch(() => {});
+  const osc = ctx.createOscillator();
+  osc.type = waveEl.value;
+  const gain = ctx.createGain();
+  osc.connect(gain);
+  gain.connect(ctx.destination);
+  const t0 = ctx.currentTime + 0.05;
+  gain.gain.setValueAtTime(0, t0);
+  gain.gain.setTargetAtTime(amplitude(), t0, 0.003);   // short fade-in, no click
+  osc.frequency.setValueAtTime(seq[0].fdPlay, 0);
+  run = { osc: osc, gain: gain, seq: seq, lifetime: lifetime, t0: t0, next: 0, timer: 0 };
+  schedule();
+  osc.start(t0);
+  run.timer = setInterval(schedule, 250);
+  btn.textContent = "Stop";
+  showRunStatus();
+  keepScreenOn();
+  pvStart();
+}
+
+function stop(message) {
+  if (!run) return;
+  const r = run;
+  run = null;
+  clearInterval(r.timer);
+  const t = ctx.currentTime;
+  r.gain.gain.cancelScheduledValues(t);
+  r.gain.gain.setTargetAtTime(0, t, 0.004);   // short fade-out, no click
+  r.osc.stop(t + 0.05);
+  r.osc.onended = () => { r.osc.disconnect(); r.gain.disconnect(); };
+  btn.textContent = "Start";
+  statusEl.textContent = message || "Stopped.";
+  releaseScreen();
+  setTimeout(() => { if (!run && ctx.state === "running") ctx.suspend().catch(() => {}); }, 300);   // saves battery
+  pvT0 = performance.now();
+  pvStart();
+}
+
+// ---------------- Preview of the surface pattern ----------------
+const PV_N = 400;                         // canvas size in pixels
+const PV_C = (PV_N - 1) / 2, PV_RAD = PV_N / 2 - 3;
+const pvM = $("pvMotion").getContext("2d");
+const pvInfo = $("pvInfo"), pvProg = $("pvProg");
+const pvImg = pvM.createImageData(PV_N, PV_N);
+const pvMask = new Uint8Array(PV_N * PV_N);
+const pvRad = new Float32Array(PV_N * PV_N), pvAng = new Float32Array(PV_N * PV_N);
+for (let j = 0; j < PV_N; j++) {
+  for (let i = 0; i < PV_N; i++) {
+    const dx = i - PV_C, dy = PV_C - j, p = j * PV_N + i;
+    const r = Math.sqrt(dx * dx + dy * dy) / PV_RAD;
+    pvMask[p] = r <= 1 ? 1 : 0;
+    pvRad[p] = r;
+    pvAng[p] = Math.atan2(dy, dx);
+  }
+}
+let pvSeq = [], pvT0 = performance.now(), pvRaf = 0, pvShownKey = "", pvTextTime = 0;
+
+// Draw |J_l(k r) cos(l theta)| of mode (p, l) on the disc: bright = large motion, dark = nodal lines.
+function pvDraw(md) {
+  const T = 2048, tab = new Float32Array(T + 2);
+  let maxAbs = 0;
+  for (let i = 0; i <= T; i++) {
+    const x = md.x * i / T;
+    const v = x === 0 ? (md.l === 0 ? 1 : 0) : besselJ(x, md.l)[md.l];
+    tab[i] = v;
+    if (Math.abs(v) > maxAbs) maxAbs = Math.abs(v);
+  }
+  tab[T + 1] = tab[T];
+  const d = pvImg.data;
+  for (let p = 0; p < pvMask.length; p++) {
+    const o = 4 * p;
+    if (!pvMask[p]) { d[o + 3] = 0; continue; }
+    const f = pvRad[p] * T, i0 = Math.floor(f), w = f - i0;
+    const radial = tab[i0] * (1 - w) + tab[i0 + 1] * w;
+    const angular = md.l === 0 ? 1 : Math.cos(md.l * pvAng[p]);
+    const a = Math.abs(radial * angular) / maxAbs;
+    const v = Math.round(15 + 240 * Math.pow(a, 0.8));
+    d[o] = v; d[o + 1] = v; d[o + 2] = v; d[o + 3] = 255;
+  }
+  pvM.putImageData(pvImg, 0, 0);
+  pvM.beginPath();
+  pvM.arc(PV_N / 2, PV_N / 2, PV_RAD + 1, 0, 2 * Math.PI);
+  pvM.lineWidth = 2;
+  pvM.strokeStyle = "#777";
+  pvM.stroke();
+}
+
+// Which mode is shown now: in step with the sound while it runs, otherwise a silent preview cycle.
+function pvState() {
+  if (run) {
+    const t = ctx.currentTime - (ctx.outputLatency || 0) - run.t0;
+    const i = Math.max(0, Math.floor(t / run.lifetime));
+    return { seq: run.seq, life: run.lifetime, i: i, frac: t > 0 ? t / run.lifetime - i : 0, playing: true };
+  }
+  const life = readLifetime();
+  if (pvSeq.length === 0 || !(life > 0)) return null;
+  const t = (performance.now() - pvT0) / 1000;
+  const i = Math.floor(t / life);
+  return { seq: pvSeq, life: life, i: i, frac: t / life - i, playing: false };
+}
+
+function pvFrame() {
+  pvRaf = 0;
+  const st = pvState();
+  if (!st) {
+    pvM.clearRect(0, 0, PV_N, PV_N);
+    pvShownKey = "";
+    pvProg.value = 0;
+    pvInfo.textContent = "Select one or more modes to see the preview.";
+    return;
+  }
+  const md = st.seq[st.i % st.seq.length];
+  const key = md.p + "," + md.l;
+  if (key !== pvShownKey) { pvDraw(md); pvShownKey = key; }
+  pvProg.value = Math.min(1, Math.max(0, st.frac));
+  const now = performance.now();
+  if (now - pvTextTime > 50) {
+    pvTextTime = now;
+    pvInfo.innerHTML = (st.playing ? "Playing" : "Preview without sound") + ": mode (" + md.p + ", " + md.l + "), f<sub>d</sub> = " +
+      md.fdPlay.toFixed(2) + " Hz, surface " + (md.fdPlay / 2).toFixed(2) + " Hz, wavelength " + (2000 * Math.PI / md.k).toFixed(1) + " mm. " +
+      "Mode " + (st.i % st.seq.length + 1) + " of " + st.seq.length + ", " + (st.frac * st.life).toFixed(2) + " s of " + st.life.toFixed(2) + " s.";
+  }
+  pvRaf = requestAnimationFrame(pvFrame);
+}
+
+function pvStart() {
+  if (!pvRaf) pvRaf = requestAnimationFrame(pvFrame);
+}
+
+// Called after every change of the list or the selection.
+function selectionChanged() {
+  updateSelCount();
+  pvSeq = selectedSequence();
+  pvT0 = performance.now();
+  if (run) restartSequence();
+  pvStart();
+}
+
+// ---------------- Events ----------------
+for (const el of [diamEl, fminEl, fmaxEl, sepEl]) el.addEventListener("input", refreshSoon);
+listEl.addEventListener("change", selectionChanged);
+$("selAll").addEventListener("click", () => {
+  for (const o of listEl.options) o.selected = true;
+  selectionChanged();
+});
+$("selNone").addEventListener("click", () => {
+  for (const o of listEl.options) o.selected = false;
+  selectionChanged();
+});
+let lifeTimer = null;
+lifeEl.addEventListener("input", () => {
+  clearTimeout(lifeTimer);
+  lifeTimer = setTimeout(() => { pvT0 = performance.now(); if (run) restartSequence(); pvStart(); }, 300);
+});
+waveEl.addEventListener("change", () => { if (run) run.osc.type = waveEl.value; });
+ampEl.addEventListener("input", () => {
+  $("ampVal").textContent = ampEl.value;
+  if (run) {
+    const t = ctx.currentTime;
+    run.gain.gain.cancelScheduledValues(t);
+    run.gain.gain.setTargetAtTime(amplitude(), t, 0.01);
+  }
+});
+btn.addEventListener("click", () => (run ? stop() : start()));
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState !== "visible") return;
+  if (run) {
+    if (ctx.state !== "running") ctx.resume().catch(() => {});
+    schedule();
+    keepScreenOn();
+  }
+  pvStart();
+});
+
+refreshList();
+</script>
+</body>
+</html>
